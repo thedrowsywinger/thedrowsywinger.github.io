@@ -366,6 +366,12 @@ V3_ESSAYS = [{
     "description": "A method for following one request across services with Grafana and Loki: fix the window, find the identifier, read the context, count carefully and state what is still unknown.",
     "next": "query-profiling-found-more-than-slow-queries",
     "ticket": [("From", "One ID"), ("To", "Timeline"), ("Topic", "Logs")], "vs": ("Evidence", "Guesswork"),
+}, {
+    "slug": "building-neighbourhood-search-from-supplier-hotel-data", "no": 9, "published": "2026-11-28",
+    "kicker": "Backend engineering · Search", "tags": ["Search", "Geospatial", "Data modelling"],
+    "description": "How to build neighbourhood search from supplier hotel data: areas as places with a parent, a testable matching rule, size limits with reasons, idempotent builds and stable search entries.",
+    "next": "following-one-request-through-logs-with-grafana-and-loki",
+    "ticket": [("From", "Supplier data"), ("To", "Neighbourhood"), ("Topic", "Search")], "vs": ("Area", "City"),
 }]
 ESSAY_BY_SLUG = {spec["slug"]: spec for spec in V3_ESSAYS}
 
@@ -544,6 +550,7 @@ PLANNED = [
     "One Booking Code Across Several Services",
 ]
 PUBLISHED = [   # newest first; the first row flips from its old status when the board is reached
+    ("Building Neighbourhood Search from Supplier Hotel Data", "building-neighbourhood-search-from-supplier-hotel-data.html"),
     ("Following One Request Through Logs with Grafana and Loki", "following-one-request-through-logs-with-grafana-and-loki.html"),
     ("Query Profiling Found More Than Slow Queries", "query-profiling-found-more-than-slow-queries.html"),
     ("Designing RabbitMQ Routing for Multiple Markets", "designing-rabbitmq-routing-for-multiple-markets.html"),
