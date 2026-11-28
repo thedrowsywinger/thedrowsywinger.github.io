@@ -542,13 +542,8 @@ def v3_essay(spec, shell, ticket_html):
 
 
 # ---------------------------------------------------------------------------------------------
-# The board: what is published and what is planned. Planned essays show a title only.
+# The board: published essays only. Planned essays stay private until they are published.
 # ---------------------------------------------------------------------------------------------
-PLANNED = [
-    "Upgrading Node in a Service That Renders PDFs",
-    "Building Safer Production Access for AI Coding Agents",
-    "One Booking Code Across Several Services",
-]
 PUBLISHED = [   # newest first; the first row flips from its old status when the board is reached
     ("Building Neighbourhood Search from Supplier Hotel Data", "building-neighbourhood-search-from-supplier-hotel-data.html"),
     ("Following One Request Through Logs with Grafana and Loki", "following-one-request-through-logs-with-grafana-and-loki.html"),
@@ -559,30 +554,24 @@ PUBLISHED = [   # newest first; the first row flips from its old status when the
 ]
 
 
-def board(base, match, planned_shown=None):
-    """base is the path from the page to v3/blog/. Workday: Planned / Next / Published. Matchday: fixtures and results.
-    planned_shown limits the planned rows; the note then links to the full board on the Writing page."""
-    done, todo, was = ("Result", "Fixture", "Fixture") if match else ("Published", "Planned", "Next")
+def board(base, match):
+    """base is the path from the page to v3/blog/. Workday: Published. Matchday: results."""
+    done, was = ("Result", "Fixture") if match else ("Published", "Next")
     rows = []
     for i, (title, href) in enumerate(PUBLISHED):
         flip = f' data-flip-from="{was}"' if i == 0 else ""
         rows.append(f'<li class="board__row is-done"><a class="link" href="{base}{href}">{title}</a><span class="board__status"{flip}>{done}</span></li>')
-    for title in PLANNED[:planned_shown]:
-        rows.append(f'<li class="board__row"><span>{title}</span><span class="board__status">{todo}</span></li>')
-    label = "Fixtures and results" if match else "In the works"
-    hidden = len(PLANNED[:planned_shown]) and len(PLANNED) - len(PLANNED[:planned_shown])
-    note = (f'{hidden} more planned · <a class="link" href="{base}index.html#board-h">See all</a> · Planned titles can change.'
-            if hidden else "Planned titles can change.")
+    label = "Results" if match else "Published essays"
     return (f'<div class="board{" board--match" if match else ""} flipboard scene-observe">\n'
             f'                  <p class="board__head"><span>{label}</span><span>Status</span></p>\n'
             f'                  <ol class="board__rows">\n                    ' + "\n                    ".join(rows) + "\n                  </ol>\n"
-            f'                  <p class="board__note">{note}</p>\n                </div>')
+            f'                </div>')
 
 
 def board_row():
     return f'''
       <section class="row reveal" aria-labelledby="board-h">
-        <h2 class="label" id="board-h">In the works</h2>
+        <h2 class="label" id="board-h">Published</h2>
         <div class="content">
           {board("", False)}
         </div>
@@ -673,7 +662,7 @@ def main():
     home_peek = peek("", "Work", "portfolio.html").replace('class="peek"', 'class="peek work-only"')
     html, n = re.subn(r'<footer class="foot[^"]*">.*?</footer>(\s*<a class="peek[^>]*>.*?</a>)?', lambda m: footer("") + "\n    " + home_peek, html, count=1, flags=re.S)
     assert n == 1, "homepage footer not found"
-    html, n = re.subn(r"<!-- board:match -->.*?<!-- /board:match -->", lambda m: "<!-- board:match -->" + board("blog/", True, planned_shown=3) + "<!-- /board:match -->", html, count=1, flags=re.S)
+    html, n = re.subn(r"<!-- board:match -->.*?<!-- /board:match -->", lambda m: "<!-- board:match -->" + board("blog/", True) + "<!-- /board:match -->", html, count=1, flags=re.S)
     assert n == 1, "homepage: board marker not found"
     home.write_text(html)
 
