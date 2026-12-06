@@ -1,6 +1,6 @@
-# How I Made My Mac Feel More Fluid
+# Making macOS Feel More Fluid
 
-A copy confirmation springs out of the notch on my Mac. The terminal slides in from the right when I need it. When a coding agent needs an answer, its mark pulses amber. These changes help me see what the machine is doing while I keep working.
+A copy confirmation springs out of the notch. The terminal slides in from the right when I need it. When a coding agent needs an answer, its mark pulses amber. Each bit of motion gives me a cue without pulling me away from what I’m doing.
 
 The previews recreate the motion in the browser with sample content. Each plays on demand. Start with a small Hammerspoon configuration, then add the effects you want.
 

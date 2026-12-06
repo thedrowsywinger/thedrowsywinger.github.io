@@ -374,7 +374,7 @@ V3_ESSAYS = [{
 }, {
     "slug": "fluid-motion-on-my-mac", "no": 10, "published": "2026-12-06",
     "kicker": "Development setup · macOS", "tags": ["macOS", "Hammerspoon", "Motion"],
-    "description": "Replay the motion on my Mac and set up the notch Island, Dock previews, Ghostty drawer, scratchpad, check progress and smooth scrolling.",
+    "description": "Preview practical macOS animations and set up the notch Island, Dock previews, Ghostty drawer, scratchpad, check progress and smooth scrolling.",
     "next": "building-neighbourhood-search-from-supplier-hotel-data",
     "ticket": [("From", "Notch"), ("To", "Desktop"), ("Topic", "Motion")], "vs": ("Island", "Desktop"),
     "preview": "fluid-motion-preview.html",
@@ -563,7 +563,7 @@ def v3_essay(spec, shell, ticket_html):
 # The board: published essays only. Planned essays stay private until they are published.
 # ---------------------------------------------------------------------------------------------
 PUBLISHED = [   # newest first; the first row flips from its old status when the board is reached
-    ("How I Made My Mac Feel More Fluid", "fluid-motion-on-my-mac.html"),
+    ("Making macOS Feel More Fluid", "fluid-motion-on-my-mac.html"),
     ("Building Neighbourhood Search from Supplier Hotel Data", "building-neighbourhood-search-from-supplier-hotel-data.html"),
     ("Following One Request Through Logs with Grafana and Loki", "following-one-request-through-logs-with-grafana-and-loki.html"),
     ("Query Profiling Found More Than Slow Queries", "query-profiling-found-more-than-slow-queries.html"),
