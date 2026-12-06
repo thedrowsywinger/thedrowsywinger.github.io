@@ -401,7 +401,7 @@ var siteBase = new URL('.', document.currentScript.src).href;
   // ---------- Jump menu: Ctrl+K, or the button in the header ----------
   var places = [
     ['Home', 'index.html', 'Page'], ['Work', 'portfolio.html', 'Page'], ['Writing', 'blog/index.html', 'Page'],
-    ['Research', 'publications.html', 'Page'], ['How I work with AI agents', 'agents.html', 'Page'],
+    ['Research', 'publications.html', 'Page'],
     ['Workday', 'index.html?mode=work', 'Mode'], ['Matchday', 'index.html?mode=match', 'Mode'],
     ['Selected work', 'index.html?mode=work#work', 'Section'], ['Experience', 'index.html?mode=work#experience', 'Section'],
     ['Projects', 'index.html?mode=work#projects', 'Section'], ['Toolkit', 'index.html?mode=work#toolkit', 'Section'], ['Contact', 'index.html?mode=work#contact', 'Section'],
@@ -611,10 +611,7 @@ var siteBase = new URL('.', document.currentScript.src).href;
     'Node.js': [['Essay: Speeding Up Hotel Search', 'blog/optimizing-hotel-search-performance.html']],
     'RabbitMQ': [['Case: the Public API team', 'index.html?mode=work#case-team']],
     'Grafana': [['Case: the Public API team', 'index.html?mode=work#case-team']],
-    'Loki': [['Case: the Public API team', 'index.html?mode=work#case-team']],
-    'Claude Code': [['How I work with AI agents', 'agents.html']],
-    'Codex': [['How I work with AI agents', 'agents.html']],
-    'T3 Code': [['How I work with AI agents', 'agents.html']]
+    'Loki': [['Case: the Public API team', 'index.html?mode=work#case-team']]
   };
   var kit = document.querySelector('.kit--work');
   var usedBox = document.getElementById('kit-used');

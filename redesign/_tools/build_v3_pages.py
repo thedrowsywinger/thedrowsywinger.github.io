@@ -2,14 +2,14 @@
 """Make redesign/v3/ a complete, self-contained site.
 
 Copies the shared assets (styles.css, main.js, img/) into v3/ on the first run, rebuilds the
-v3 inner pages (blog, Work, Research, 404) from the pages in redesign/, and builds the pages
-that exist only in v3 from the bodies in _tools/v3-pages/.
+v3 inner pages (blog, Work, Research, 404) from the pages in redesign/, and builds additional
+essays from Markdown in _tools/v3-essays/.
 
 Inner pages have no Workday | Matchday switch: the switch lives on the homepage only, and the
 inner pages always show the plain professional view. Rerun after build_site.py.
 
 Every page gets the same footer, link-preview tags and a "next page" link, so the site reads
-as one loop: Work -> Writing -> Research -> AI agents -> Home.
+as one loop: Work -> Writing -> Research -> Home.
 """
 import html as htmllib
 import json
@@ -32,8 +32,7 @@ HEAD_SCRIPT = ("document.documentElement.classList.add('js'); "
 NEXT = {
     "portfolio.html": ("Writing", "blog/index.html"),
     "blog/index.html": ("Research", "publications.html"),
-    "publications.html": ("How I work with AI agents", "agents.html"),
-    "agents.html": ("Home", "index.html"),
+    "publications.html": ("Home", "index.html"),
 }
 # essays that are also a case on the homepage
 CASE_BACK = {"making-booking-retries-safe.html", "optimizing-hotel-search-performance.html"}
@@ -42,7 +41,7 @@ CASE_BACK = {"making-booking-retries-safe.html", "optimizing-hotel-search-perfor
 def footer(base):
     """The one footer every v3 page uses. base is '' or '../'."""
     return f'''<footer class="foot foot--site">
-      <p class="foot__nav"><a class="link" href="{base}index.html">Home</a> · <a class="link" href="{base}portfolio.html">Work</a> · <a class="link" href="{base}blog/index.html">Writing</a> · <a class="link" href="{base}publications.html">Research</a> · <a class="link" href="{base}agents.html">AI agents</a></p>
+      <p class="foot__nav"><a class="link" href="{base}index.html">Home</a> · <a class="link" href="{base}portfolio.html">Work</a> · <a class="link" href="{base}blog/index.html">Writing</a> · <a class="link" href="{base}publications.html">Research</a></p>
       <p><a class="link" href="mailto:abdullah.md.sarwar@gmail.com">Email</a> · <a class="link" href="https://github.com/thedrowsywinger" target="_blank" rel="noopener">GitHub</a> · <a class="link" href="https://www.linkedin.com/in/abdullah-md-sarwar/" target="_blank" rel="noopener">LinkedIn</a> · <a class="link" href="https://drive.google.com/file/d/1YnQN7jGuS_z25cZA5cOdOv-a0zBbXJ-p/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></p>
       <p class="foot__end"><a class="link" href="{base}index.html?mode=match">The Matchday side <span class="arrow" aria-hidden="true">→</span></a><span class="foot__mark"><img src="{base}img/logo.svg" alt="" width="22" height="22">© 2026 Abdullah Md. Sarwar</span></p>
     </footer>'''
@@ -127,7 +126,7 @@ def work_page(html):
       <section class="row reveal" aria-labelledby="more-h">
         <h2 class="label" id="more-h">Elsewhere</h2>
         <div class="content">
-          <p class="more more--pair"><a class="link" href="index.html?mode=work#work">Three cases, on the home page <span class="arrow" aria-hidden="true">→</span></a><a class="link" href="index.html?mode=work#toolkit">Toolkit <span class="arrow" aria-hidden="true">→</span></a><a class="link" href="agents.html">How I work with AI agents <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p class="more more--pair"><a class="link" href="index.html?mode=work#work">Three cases, on the home page <span class="arrow" aria-hidden="true">→</span></a><a class="link" href="index.html?mode=work#toolkit">Toolkit <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </section>
 '''
@@ -251,7 +250,7 @@ def search_index():
                 rows.append([text_of(heading), f"blog/{page.name}#{anchor}", "Heading", title])
     for i, (title, text, source, href) in enumerate(NOTES, 1):
         rows.append([title, f"blog/index.html#note-{i}", "Note", source])
-    for name, label in (("agents.html", "How I work with AI agents"), ("portfolio.html", "Work"), ("publications.html", "Research")):
+    for name, label in (("portfolio.html", "Work"), ("publications.html", "Research")):
         html = (OUT / name).read_text()
         for anchor, heading in re.findall(r'<h2 class="label" id="([^"]+)"[^>]*>(.*?)</h2>', html, re.S):
             rows.append([text_of(heading), f"{name}#{anchor}", "Section", label])
@@ -372,6 +371,14 @@ V3_ESSAYS = [{
     "description": "How to build neighbourhood search from supplier hotel data: areas as places with a parent, a testable matching rule, size limits with reasons, idempotent builds and stable search entries.",
     "next": "following-one-request-through-logs-with-grafana-and-loki",
     "ticket": [("From", "Supplier data"), ("To", "Neighbourhood"), ("Topic", "Search")], "vs": ("Area", "City"),
+}, {
+    "slug": "fluid-motion-on-my-mac", "no": 10, "published": "2026-12-06",
+    "kicker": "Development setup · macOS", "tags": ["macOS", "Hammerspoon", "Motion"],
+    "description": "Replay the motion on my Mac and set up the notch Island, Dock previews, Ghostty drawer, scratchpad, check progress and smooth scrolling.",
+    "next": "building-neighbourhood-search-from-supplier-hotel-data",
+    "ticket": [("From", "Notch"), ("To", "Desktop"), ("Topic", "Motion")], "vs": ("Island", "Desktop"),
+    "preview": "fluid-motion-preview.html",
+    "download": "mac-motion-kit.zip",
 }]
 ESSAY_BY_SLUG = {spec["slug"]: spec for spec in V3_ESSAYS}
 
@@ -488,11 +495,22 @@ def v3_essay(spec, shell, ticket_html):
     """shell is the built v3 page of 'Making Booking Retries Safe'."""
     slug = spec["slug"]
     md = (Path(__file__).resolve().parent / "v3-essays" / f"{slug}.md").read_text()
-    title, body, toc = md_to_html(md, ESSAY_DEMOS.get(slug, {}))
+    demos = ESSAY_DEMOS.get(slug, {})
+    if "preview" in spec:
+        preview = (Path(__file__).resolve().parent / spec["preview"]).read_text()
+        demos = {**demos, 0: preview}
+    title, body, toc = md_to_html(md, demos)
+    if "download" in spec:
+        link = f'<a href="{spec["download"]}"'
+        body = body.replace(link + ">", link + " download>")
     words = len(re.sub(r"<[^>]+>", " ", body).split())
     minutes = max(1, round(words / 220))
     old_slug, old_title = "making-booking-retries-safe", "Making Booking Retries Safe"
     head, rest = shell.split("<body>", 1)
+    if "preview" in spec:
+        head = head.replace("</head>", '  <link rel="stylesheet" href="mac-motion.css">\n'
+                            '  <script src="mac-motion.js" defer></script>\n</head>')
+        head = head.replace('content="Backend Development"', 'content="Development setup"')
     head = head.replace(old_slug, slug).replace(old_title, title)
     head = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + spec["description"], head)
     head = re.sub(r'<meta name="keywords" content="[^"]*">', f'<meta name="keywords" content="{", ".join(spec["tags"])}, Backend Engineering">', head)
@@ -545,6 +563,7 @@ def v3_essay(spec, shell, ticket_html):
 # The board: published essays only. Planned essays stay private until they are published.
 # ---------------------------------------------------------------------------------------------
 PUBLISHED = [   # newest first; the first row flips from its old status when the board is reached
+    ("How I Made My Mac Feel More Fluid", "fluid-motion-on-my-mac.html"),
     ("Building Neighbourhood Search from Supplier Hotel Data", "building-neighbourhood-search-from-supplier-hotel-data.html"),
     ("Following One Request Through Logs with Grafana and Loki", "following-one-request-through-logs-with-grafana-and-loki.html"),
     ("Query Profiling Found More Than Slow Queries", "query-profiling-found-more-than-slow-queries.html"),
@@ -614,11 +633,9 @@ def main():
         shutil.copytree(SRC / "img", OUT / "img")
     (OUT / "blog").mkdir(exist_ok=True)
 
-    shell = None
     for name in ("portfolio.html", "publications.html", "404.html"):
         html = convert((SRC / name).read_text(), "")
         if name == "portfolio.html":
-            shell = html                      # before the Work-only edits: the shell for v3-only pages
             html = career_timeline(work_page(html))
         if name == "404.html":
             html = lost_page(html)
@@ -640,21 +657,6 @@ def main():
         html, _ = v3_essay(spec, essay_shell, ticket_html)
         name = spec["slug"] + ".html"
         (OUT / "blog" / name).write_text(finish(essay(html, name), "../", f"blog/{name}"))
-
-    # Pages that exist only in v3: each body in _tools/v3-pages/ is wrapped in the Work page's shell.
-    for body_file in sorted((Path(__file__).resolve().parent / "v3-pages").glob("*.html")):
-        body = body_file.read_text()
-        meta = re.match(r"<!-- title: (.*?) \| description: (.*?) -->\n", body)
-        assert meta, f"{body_file.name}: first line must be the title and description comment"
-        title, description = meta.group(1), meta.group(2)
-        html = shell
-        html = re.sub(r"<title>.*?</title>", lambda m: f"<title>{title} · Abdullah Sarwar</title>", html, count=1)
-        html = re.sub(r'<meta name="description" content=".*?">', lambda m: f'<meta name="description" content="{description}">', html, count=1)
-        html = re.sub(r'<link rel="canonical" href=".*?">', lambda m: f'<link rel="canonical" href="{SITE}{body_file.name}">', html, count=1)
-        html = html.replace(' aria-current="page"', "")
-        html, n = re.subn(r'(<main id="main">\n).*?(    </main>)', lambda m: m.group(1) + body[meta.end():] + m.group(2), html, count=1, flags=re.S)
-        assert n == 1, "main not found"
-        (OUT / body_file.name).write_text(finish(html, "", body_file.name))
 
     # The homepage is hand-written; it only takes the shared footer from here.
     home = OUT / "index.html"

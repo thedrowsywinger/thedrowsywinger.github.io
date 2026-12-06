@@ -1,0 +1,101 @@
+<figure class="mac-motion" data-mac-motion aria-labelledby="mac-motion-title">
+  <figcaption id="mac-motion-title">Motion previews <span>Browser recreations</span></figcaption>
+  <div class="mac-motion__screen">
+    <div class="mac-motion__bar" aria-hidden="true"><b>●</b><i></i><span>9:41</span></div>
+    <div class="mac-motion__scene" id="motion-island">
+      <div class="mac-motion__pill mac-motion__pill--compact" aria-hidden="true"><b>✓</b><span>Copied</span></div>
+      <p class="mac-motion__caption">A copy confirmation springs out of the notch and folds back.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-agents" hidden>
+      <div class="mac-motion__pill mac-motion__pill--compact" aria-hidden="true">
+        <b class="mac-motion__spark">✦</b><span class="mac-motion__roll"><i>9m</i><i>10m</i></span>
+      </div>
+      <p class="mac-motion__caption">The agent mark pulses amber and the elapsed time rolls to its next value.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-download" hidden>
+      <div class="mac-motion__pill mac-motion__pill--compact" aria-hidden="true">
+        <b>↓</b><span class="mac-motion__roll"><i>8 MB</i><i>24 MB</i></span>
+      </div>
+      <p class="mac-motion__caption">The download size rolls forward while the file arrives.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-charge" hidden>
+      <div class="mac-motion__pill mac-motion__pill--card" aria-hidden="true">
+        <i class="mac-motion__ring"></i><span><strong>Charging</strong><small>72% battery</small></span>
+      </div>
+      <p class="mac-motion__caption">The green ring fills to the MacBook’s battery level.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-unlock" hidden>
+      <div class="mac-motion__veil" aria-hidden="true"></div>
+      <div class="mac-motion__pill mac-motion__pill--card" aria-hidden="true">
+        <b>☀</b><span><strong>Good morning</strong><small>Your desktop is ready</small></span>
+      </div>
+      <p class="mac-motion__caption">The desktop fades in and the Island opens with a greeting.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-dock" hidden>
+      <div class="mac-motion__dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="mac-motion__caption">The hidden Dock starts its slide as soon as the pointer reaches the edge.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-dock-previews" hidden>
+      <div class="mac-motion__dock mac-motion__dock--peek" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mac-motion__thumbnails" aria-hidden="true">
+        <div><span>Documentation</span><i></i></div>
+        <div><span>Local build</span><i></i></div>
+      </div>
+      <p class="mac-motion__caption">Hovering over an app in the Dock reveals its open windows.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-terminal" hidden>
+      <div class="mac-motion__window mac-motion__terminal mac-motion__terminal--drawer" aria-hidden="true">
+        <span>~/work</span><div><b>❯</b> git status <i class="mac-motion__cursor"></i></div>
+      </div>
+      <p class="mac-motion__caption">The terminal slides in from the right. The cursor leaves a trail when it jumps.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-scroll" hidden>
+      <div class="mac-motion__window mac-motion__editor" aria-hidden="true">
+        <span>motion.js</span>
+        <div class="mac-motion__viewport"><div>
+          <code>const dock = "ready";</code><code>const shell = "ready";</code><code>await openTerminal();</code><code>await renderPreview();</code><code>showStatus("Ready");</code>
+        </div><i></i></div>
+      </div>
+      <p class="mac-motion__caption">The editor scrolls smoothly and the caret glides between positions.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-mouse-wheel" hidden>
+      <div class="mac-motion__scroll-pair" aria-hidden="true">
+        <div class="mac-motion__window"><span>Brave</span><div class="mac-motion__scroll-view"><div></div></div></div>
+        <div class="mac-motion__window"><span>VS Code</span><div class="mac-motion__scroll-view"><div></div></div></div>
+      </div>
+      <p class="mac-motion__caption">The same wheel turn glides longer in Brave and settles sooner in VS Code.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-scratchpad" hidden>
+      <div class="mac-motion__window mac-motion__scratchpad" aria-hidden="true">
+        <span>Scratchpad</span>
+        <p>Check the layout after lunch.</p>
+      </div>
+      <p class="mac-motion__caption">The scratchpad slides in from the left and slides away with Escape.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-check-progress" hidden>
+      <div class="mac-motion__window mac-motion__check" aria-hidden="true">
+        <span>dev-check</span>
+        <div class="mac-motion__progress"><i></i></div>
+        <ul><li>✓ Lint</li><li>✓ Type check</li><li>✓ Tests</li></ul>
+      </div>
+      <p class="mac-motion__caption">The blue bar advances as lint, type checking, and tests pass.</p>
+    </div>
+  </div>
+  <div class="mac-motion__controls" hidden>
+    <div class="mac-motion__choices" role="group" aria-label="Choose motion preview">
+      <button type="button" aria-controls="motion-island" aria-pressed="true">Island</button>
+      <button type="button" aria-controls="motion-agents" aria-pressed="false">Agent timer</button>
+      <button type="button" aria-controls="motion-download" aria-pressed="false">Download</button>
+      <button type="button" aria-controls="motion-charge" aria-pressed="false">Charging</button>
+      <button type="button" aria-controls="motion-unlock" aria-pressed="false">Unlock</button>
+      <button type="button" aria-controls="motion-dock" aria-pressed="false">Dock</button>
+      <button type="button" aria-controls="motion-dock-previews" aria-pressed="false">Dock previews</button>
+      <button type="button" aria-controls="motion-terminal" aria-pressed="false">Terminal drawer</button>
+      <button type="button" aria-controls="motion-scroll" aria-pressed="false">Scroll and caret</button>
+      <button type="button" aria-controls="motion-mouse-wheel" aria-pressed="false">Mouse wheel</button>
+      <button type="button" aria-controls="motion-scratchpad" aria-pressed="false">Scratchpad</button>
+      <button type="button" aria-controls="motion-check-progress" aria-pressed="false">Check progress</button>
+    </div>
+    <button class="mac-motion__replay" type="button">Play preview</button>
+  </div>
+</figure>

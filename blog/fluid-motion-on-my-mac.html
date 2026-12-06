@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="work">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Replay the motion on my Mac and set up the notch Island, Dock previews, Ghostty drawer, scratchpad, check progress and smooth scrolling.">
+  <meta name="keywords" content="macOS, Hammerspoon, Motion, Backend Engineering">
+  <meta name="author" content="Abdullah Md. Sarwar">
+  <meta property="og:title" content="How I Made My Mac Feel More Fluid">
+  <meta property="og:description" content="Replay the motion on my Mac and set up the notch Island, Dock previews, Ghostty drawer, scratchpad, check progress and smooth scrolling.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://thedrowsywinger.github.io/blog/fluid-motion-on-my-mac.html">
+  <meta property="og:image" content="https://thedrowsywinger.github.io/img/og/fluid-motion-on-my-mac.png">
+  <meta property="article:published_time" content="2026-12-06">
+  <meta property="article:author" content="Abdullah Md. Sarwar">
+  <meta property="article:section" content="Development setup">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>How I Made My Mac Feel More Fluid · Abdullah Sarwar</title>
+  <link rel="canonical" href="https://thedrowsywinger.github.io/blog/fluid-motion-on-my-mac.html">
+  <link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+  <script>
+    document.documentElement.classList.add('js'); try { if ((new URLSearchParams(location.search).get('theme') || localStorage.getItem('theme')) === 'light') document.documentElement.dataset.theme = 'light'; if (localStorage.getItem('calm') === '1' || (localStorage.getItem('calm') === null && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('calm'); } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../v3.css">
+  <link rel="stylesheet" href="mac-motion.css">
+  <script src="mac-motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to article</a>
+
+  <div class="page page--inner">
+    <header class="site-header">
+      <a class="site-id" href="../index.html">
+        <span class="mini-portrait" aria-hidden="true">
+          <img class="portrait__img portrait__img--work" src="../img/portrait-work.jpg" alt="" width="480" height="600">
+        </span>
+        <span class="site-id__name">Abdullah Sarwar</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="link" href="../blog/index.html" aria-current="page">Writing</a>
+        <a class="link" href="../portfolio.html">Work</a>
+        <a class="link" href="../publications.html">Research</a>
+      </nav>
+      <div class="controls">
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg class="theme-btn__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="theme-btn__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.6A7.5 7.5 0 0 1 9.4 4.5a7.5 7.5 0 1 0 10.1 10.1z"/></svg>
+      </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <article class="post">
+        <header class="post__head">
+          <p class="post__strip"><span data-work="Essay · No. 010" data-match="Match report · No. 010">Essay · No. 010</span><span class="post__sep">·</span><time datetime="2026-12-06">6 Dec 2026</time><span class="post__sep">·</span><span>7 min read</span></p>
+          <p class="post__kicker">Development setup · macOS</p>
+          <h1 class="post__title">How I Made My Mac Feel More Fluid</h1>
+          <ul class="post__tags" aria-label="Topics"><li>macOS</li><li>Hammerspoon</li><li>Motion</li></ul>
+        </header>
+
+        <div class="post__layout">
+          <details class="toc" open><summary data-work="Contents" data-match="Team talk">Contents</summary><ol><li><a href="#1-start-with-the-notch-island">1. Start with the notch Island</a></li><li><a href="#2-add-agent-download-and-battery-feedback">2. Add agent, download, and battery feedback</a></li><li><a href="#3-reveal-the-desktop-after-unlock">3. Reveal the desktop after unlock</a></li><li><a href="#4-shorten-the-dock-slide-and-preview-windows">4. Shorten the Dock slide and preview windows</a></li><li><a href="#5-open-ghostty-from-the-side">5. Open Ghostty from the side</a></li><li><a href="#6-smooth-mouse-scrolling-and-the-editor-caret">6. Smooth mouse scrolling and the editor caret</a></li><li><a href="#7-keep-a-scratchpad-at-the-left-edge">7. Keep a scratchpad at the left edge</a></li><li><a href="#8-show-progress-for-package-checks">8. Show progress for package checks</a></li></ol><p class="toc__meta"><span>7 min read</span><span class="toc__left" data-minutes="7"></span><span>Published 6 Dec 2026</span></p></details>
+          <div class="post__body">
+
+                <p class="article-lead">A copy confirmation springs out of the notch on my Mac. The terminal slides in from the right when I need it. When a coding agent needs an answer, its mark pulses amber. These changes help me see what the machine is doing while I keep working.</p>
+
+                <p>The previews recreate the motion in the browser with sample content. Each plays on demand. Start with a small Hammerspoon configuration, then add the effects you want.</p>
+
+                <figure class="mac-motion" data-mac-motion aria-labelledby="mac-motion-title">
+  <figcaption id="mac-motion-title">Motion previews <span>Browser recreations</span></figcaption>
+  <div class="mac-motion__screen">
+    <div class="mac-motion__bar" aria-hidden="true"><b>●</b><i></i><span>9:41</span></div>
+    <div class="mac-motion__scene" id="motion-island">
+      <div class="mac-motion__pill mac-motion__pill--compact" aria-hidden="true"><b>✓</b><span>Copied</span></div>
+      <p class="mac-motion__caption">A copy confirmation springs out of the notch and folds back.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-agents" hidden>
+      <div class="mac-motion__pill mac-motion__pill--compact" aria-hidden="true">
+        <b class="mac-motion__spark">✦</b><span class="mac-motion__roll"><i>9m</i><i>10m</i></span>
+      </div>
+      <p class="mac-motion__caption">The agent mark pulses amber and the elapsed time rolls to its next value.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-download" hidden>
+      <div class="mac-motion__pill mac-motion__pill--compact" aria-hidden="true">
+        <b>↓</b><span class="mac-motion__roll"><i>8 MB</i><i>24 MB</i></span>
+      </div>
+      <p class="mac-motion__caption">The download size rolls forward while the file arrives.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-charge" hidden>
+      <div class="mac-motion__pill mac-motion__pill--card" aria-hidden="true">
+        <i class="mac-motion__ring"></i><span><strong>Charging</strong><small>72% battery</small></span>
+      </div>
+      <p class="mac-motion__caption">The green ring fills to the MacBook’s battery level.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-unlock" hidden>
+      <div class="mac-motion__veil" aria-hidden="true"></div>
+      <div class="mac-motion__pill mac-motion__pill--card" aria-hidden="true">
+        <b>☀</b><span><strong>Good morning</strong><small>Your desktop is ready</small></span>
+      </div>
+      <p class="mac-motion__caption">The desktop fades in and the Island opens with a greeting.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-dock" hidden>
+      <div class="mac-motion__dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="mac-motion__caption">The hidden Dock starts its slide as soon as the pointer reaches the edge.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-dock-previews" hidden>
+      <div class="mac-motion__dock mac-motion__dock--peek" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mac-motion__thumbnails" aria-hidden="true">
+        <div><span>Documentation</span><i></i></div>
+        <div><span>Local build</span><i></i></div>
+      </div>
+      <p class="mac-motion__caption">Hovering over an app in the Dock reveals its open windows.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-terminal" hidden>
+      <div class="mac-motion__window mac-motion__terminal mac-motion__terminal--drawer" aria-hidden="true">
+        <span>~/work</span><div><b>❯</b> git status <i class="mac-motion__cursor"></i></div>
+      </div>
+      <p class="mac-motion__caption">The terminal slides in from the right. The cursor leaves a trail when it jumps.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-scroll" hidden>
+      <div class="mac-motion__window mac-motion__editor" aria-hidden="true">
+        <span>motion.js</span>
+        <div class="mac-motion__viewport"><div>
+          <code>const dock = "ready";</code><code>const shell = "ready";</code><code>await openTerminal();</code><code>await renderPreview();</code><code>showStatus("Ready");</code>
+        </div><i></i></div>
+      </div>
+      <p class="mac-motion__caption">The editor scrolls smoothly and the caret glides between positions.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-mouse-wheel" hidden>
+      <div class="mac-motion__scroll-pair" aria-hidden="true">
+        <div class="mac-motion__window"><span>Brave</span><div class="mac-motion__scroll-view"><div></div></div></div>
+        <div class="mac-motion__window"><span>VS Code</span><div class="mac-motion__scroll-view"><div></div></div></div>
+      </div>
+      <p class="mac-motion__caption">The same wheel turn glides longer in Brave and settles sooner in VS Code.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-scratchpad" hidden>
+      <div class="mac-motion__window mac-motion__scratchpad" aria-hidden="true">
+        <span>Scratchpad</span>
+        <p>Check the layout after lunch.</p>
+      </div>
+      <p class="mac-motion__caption">The scratchpad slides in from the left and slides away with Escape.</p>
+    </div>
+    <div class="mac-motion__scene" id="motion-check-progress" hidden>
+      <div class="mac-motion__window mac-motion__check" aria-hidden="true">
+        <span>dev-check</span>
+        <div class="mac-motion__progress"><i></i></div>
+        <ul><li>✓ Lint</li><li>✓ Type check</li><li>✓ Tests</li></ul>
+      </div>
+      <p class="mac-motion__caption">The blue bar advances as lint, type checking, and tests pass.</p>
+    </div>
+  </div>
+  <div class="mac-motion__controls" hidden>
+    <div class="mac-motion__choices" role="group" aria-label="Choose motion preview">
+      <button type="button" aria-controls="motion-island" aria-pressed="true">Island</button>
+      <button type="button" aria-controls="motion-agents" aria-pressed="false">Agent timer</button>
+      <button type="button" aria-controls="motion-download" aria-pressed="false">Download</button>
+      <button type="button" aria-controls="motion-charge" aria-pressed="false">Charging</button>
+      <button type="button" aria-controls="motion-unlock" aria-pressed="false">Unlock</button>
+      <button type="button" aria-controls="motion-dock" aria-pressed="false">Dock</button>
+      <button type="button" aria-controls="motion-dock-previews" aria-pressed="false">Dock previews</button>
+      <button type="button" aria-controls="motion-terminal" aria-pressed="false">Terminal drawer</button>
+      <button type="button" aria-controls="motion-scroll" aria-pressed="false">Scroll and caret</button>
+      <button type="button" aria-controls="motion-mouse-wheel" aria-pressed="false">Mouse wheel</button>
+      <button type="button" aria-controls="motion-scratchpad" aria-pressed="false">Scratchpad</button>
+      <button type="button" aria-controls="motion-check-progress" aria-pressed="false">Check progress</button>
+    </div>
+    <button class="mac-motion__replay" type="button">Play preview</button>
+  </div>
+</figure>
+
+
+                <h2 id="1-start-with-the-notch-island">1. Start with the notch Island</h2>
+
+                <p>I call the black pill at the top of the screen the Island. It starts at the notch, expands with a slight overshoot, and folds back after the message. When a timer or a download size changes, the new digits roll into place. On a display without a notch, the Island sits at the top centre.</p>
+
+                <ol><li>Install <a href="https://www.hammerspoon.org/go/">Hammerspoon</a> and open it. Grant Accessibility in System Settings → Privacy &amp; Security when prompted.</li><li>Download the <a href="mac-motion-kit.zip" download>Mac motion kit</a> and unzip it. Copy its <code>mac-motion</code> folder into your Hammerspoon configuration folder. The commands below assume you unzipped it in Downloads.</li><li>Add the Lua lines below to your existing <code>init.lua</code>, or create the file if you are starting fresh. Select Reload Config from the Hammerspoon menu and copy some text.</li></ol>
+
+                <figure class="article-figure">
+<span class="figure-label">Figure 1</span>
+<pre tabindex="0" aria-label="Figure 1"><code>mkdir -p ~/.hammerspoon
+cp -Rn ~/Downloads/mac-motion-kit/mac-motion ~/.hammerspoon/</code></pre>
+</figure>
+
+                <figure class="article-figure">
+<span class="figure-label">Figure 2</span>
+<pre tabindex="0" aria-label="Figure 2"><code>require("mac-motion.island")
+require("mac-motion.copy-tick")</code></pre>
+</figure>
+
+                <p>Keep an existing <code>init.lua</code> and add these lines to it. Remove the lines and reload to turn the effects off. My local setup keeps the Island motion enabled. The Island in the download follows macOS Reduce Motion by default. You can opt into my setting by changing <code>FOLLOW_REDUCE_MOTION</code> to <code>false</code> in <code>mac-motion/lib.lua</code>.</p>
+
+                <h2 id="2-add-agent-download-and-battery-feedback">2. Add agent, download, and battery feedback</h2>
+
+                <p>The agent marks breathe while work is active. Amber means T3 Code is waiting for me. A live download shows received bytes beside the notch. The charging card fills a ring to the current battery level.</p>
+
+                <ol><li>Add <code>require("mac-motion.agent-count")</code>. Reload and start a Claude Code or Codex turn. The module looks for matching local processes.</li><li>For the amber state, also add <code>require("mac-motion.agent-waiting")</code>. This part expects the local T3 Code state database. Trigger an approval or question in T3 Code to try it.</li><li>Add <code>require("mac-motion.downloads-island")</code>. Allow Hammerspoon access to Downloads if macOS asks. Download a file into that folder to see the live count and completion card.</li><li>On a MacBook, add <code>require("mac-motion.charge-island")</code>. Reload, then unplug and reconnect power to test the ring.</li></ol>
+
+                <h2 id="3-reveal-the-desktop-after-unlock">3. Reveal the desktop after unlock</h2>
+
+                <p>I added a black cover that fades away after unlock. The Island greets me as the desktop comes back. The cover sits behind the normal lock screen.</p>
+
+                <ol><li>Add <code>require("mac-motion.soft-wake")</code> to <code>init.lua</code> and reload.</li><li>Lock and unlock the Mac to see the fade and greeting. The optional morning review count uses the GitHub CLI. The greeting can appear without it.</li></ol>
+
+                <h2 id="4-shorten-the-dock-slide-and-preview-windows">4. Shorten the Dock slide and preview windows</h2>
+
+                <p>My Dock starts sliding in as soon as I reach the edge. I use macOS preferences to remove the wait and shorten the slide.</p>
+
+                <ol><li>Turn on Automatically hide and show the Dock in System Settings → Desktop &amp; Dock.</li><li>Read the current values with the first commands below. Save any values you want to restore. A missing key means macOS uses its default.</li><li>Write the new values, restart the Dock, and move the pointer to its edge.</li></ol>
+
+                <figure class="article-figure">
+<span class="figure-label">Figure 3</span>
+<pre tabindex="0" aria-label="Figure 3"><code>defaults read com.apple.dock autohide-delay
+defaults read com.apple.dock autohide-time-modifier
+
+defaults write com.apple.dock autohide-delay -float 0
+defaults write com.apple.dock autohide-time-modifier -float 0.3
+killall Dock</code></pre>
+</figure>
+
+                <p>To undo the change, restore your saved values. For keys that were absent, use <code>defaults delete com.apple.dock</code> followed by the key name. Restart the Dock again. <a href="https://macos-defaults.com/dock/autohide-delay.html">Dock preference reference</a></p>
+
+                <p>I added DockDoor for the times I want a specific browser or editor window. The Dock icon becomes the place to look for that window.</p>
+
+                <ol><li>Install the free <a href="https://dockdoor.net/">DockDoor</a> app. If you use Homebrew, run <code>brew install --cask dockdoor</code>.</li><li>Open DockDoor. Grant Accessibility and Screen &amp; System Audio Recording in System Settings → Privacy &amp; Security, then reopen it if prompted.</li><li>Enable Dock Previews. Hover over an app with open windows, then click the thumbnail you want. Leave DockDoor's Window Switcher and Cmd+Tab enhancements off to keep the standard app switcher.</li></ol>
+
+                <h2 id="5-open-ghostty-from-the-side">5. Open Ghostty from the side</h2>
+
+                <p>The quick terminal used to come down from the top. I moved it to the right edge so I can run a command and keep the left side of my editor or browser in view. A small shader draws a trail when the cursor moves.</p>
+
+                <ol><li>Install Ghostty and open its <a href="https://ghostty.org/docs/config">configuration</a>. Add the quick terminal settings below. The global shortcut needs Ghostty's Accessibility permission. To keep the shortcut inside Ghostty, omit <code>global:</code>.</li><li>For the trail, copy the shader from the unzipped kit using the shell commands below. Add the <code>custom-shader</code> line only if you want the trail.</li><li>Reload with Command+Shift+Comma. Press Control+backtick to open the terminal and jump the cursor by a word to see the trail. Remove the shader setting and reload to turn the trail off.</li></ol>
+
+                <figure class="article-figure">
+<span class="figure-label">Figure 4</span>
+<pre tabindex="0" aria-label="Figure 4"><code>keybind = global:ctrl+grave_accent=toggle_quick_terminal
+quick-terminal-position = right
+quick-terminal-size = 45%
+quick-terminal-animation-duration = 0.18
+custom-shader = ~/.config/ghostty/shaders/cursor-trail.glsl</code></pre>
+</figure>
+
+                <figure class="article-figure">
+<span class="figure-label">Figure 5</span>
+<pre tabindex="0" aria-label="Figure 5"><code>mkdir -p ~/.config/ghostty/shaders
+cp -n ~/Downloads/mac-motion-kit/ghostty/cursor-trail.glsl \
+  ~/.config/ghostty/shaders/</code></pre>
+</figure>
+
+                <p>To return to the drop-down layout, set <code>quick-terminal-position = top</code> and reload. With the drawer on the right, the percentage in <code>quick-terminal-size</code> sets its width. <a href="https://ghostty.org/docs/config/reference#quick-terminal-position">Ghostty quick terminal options</a></p>
+
+                <h2 id="6-smooth-mouse-scrolling-and-the-editor-caret">6. Smooth mouse scrolling and the editor caret</h2>
+
+                <p>Mos smooths the steps from my mouse wheel. I kept natural scrolling on the trackpad. In VS Code, I enabled smooth scrolling in the editor, lists, and terminal. The caret also glides between positions.</p>
+
+                <ol><li>Install <a href="https://github.com/Caldis/Mos">Mos</a> and open it. Grant Accessibility if prompted. Enable Smooth scrolling and try a page with your mouse wheel. Reverse the mouse direction in Mos if you prefer it. Launch at login is optional.</li><li>Open Mos → Settings → Exceptions. Add Brave and VS Code. Edit each app and turn off inheritance so you can set its Duration separately. Keep smooth scrolling enabled for both.</li><li>Give Brave a longer Duration than your global setting for reading. Give VS Code a shorter Duration so a small wheel turn settles sooner. Try the same wheel turn in both apps. Remove the entries if you want them to inherit the global settings again. <a href="https://mos.caldis.me/about/">Mos app profiles</a></li><li>In VS Code, run Preferences: Open User Settings (JSON) from the Command Palette. Merge the keys below into your existing settings. Test by scrolling and moving the caret with the arrow keys.</li></ol>
+
+                <figure class="article-figure">
+<span class="figure-label">Figure 6</span>
+<pre tabindex="0" aria-label="Figure 6"><code>{
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.smoothScrolling": true,
+  "workbench.list.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true
+}</code></pre>
+</figure>
+
+                <h2 id="7-keep-a-scratchpad-at-the-left-edge">7. Keep a scratchpad at the left edge</h2>
+
+                <p>When a thought interrupts me, I want a place to put it without finding a file first. The scratchpad slides in from the left, keeps one note on the Mac, and slides away when I press Escape.</p>
+
+                <ol><li>Copy the updated Mac motion kit as shown in the Island setup. Make sure its <code>mac-motion</code> folder contains <code>scratchpad.lua</code> and <code>scratchpad.html</code>.</li><li>Add the line below to Hammerspoon's <code>init.lua</code> and reload. Press Control+Option+Shift+N and type a note. Close it with Escape, then open it again to check that the note is still there.</li></ol>
+
+                <figure class="article-figure">
+<span class="figure-label">Figure 7</span>
+<pre tabindex="0" aria-label="Figure 7"><code>require("mac-motion.scratchpad")</code></pre>
+</figure>
+
+                <p>Remove the line and reload Hammerspoon to turn off the shortcut.</p>
+
+                <h2 id="8-show-progress-for-package-checks">8. Show progress for package checks</h2>
+
+                <p>I use <code>dev-check</code> to run lint, type checking, and tests from a package directory. A blue bar in Ghostty advances after each stage passes. If a stage fails, the command stops there and clears the bar.</p>
+
+                <ol><li>Copy <code>dev-check.zsh</code> from the kit with the commands below. Add the <code>source</code> line to your existing <code>~/.zshrc</code> and open a new Ghostty shell.</li><li>From a directory with a <code>package.json</code> and the matching scripts, run <code>dev-check</code> with pnpm or specify the package manager, such as <code>dev-check npm</code>.</li><li>Set <code>DEV_CHECK_TYPE_SCRIPT=type-check</code> before the command if your package uses that script name. If you run inside tmux, add <code>set -g allow-passthrough on</code> to its configuration and reload it so Ghostty receives the progress updates.</li></ol>
+
+                <figure class="article-figure">
+<span class="figure-label">Figure 8</span>
+<pre tabindex="0" aria-label="Figure 8"><code>mkdir -p ~/.config/mac-motion
+cp -n ~/Downloads/mac-motion-kit/shell/dev-check.zsh ~/.config/mac-motion/
+
+# Add this line to ~/.zshrc
+source ~/.config/mac-motion/dev-check.zsh</code></pre>
+</figure>
+
+                <p><a href="https://ghostty.org/docs/vt/osc/conemu#change-progress-state-osc-94">Ghostty progress reporting</a></p>
+
+                <p>The Dock and terminal were good places to start because I use them all day. The scratchpad now has a place of its own, and the notch still handles the cues I want to notice from any app.</p>
+
+          </div>
+        </div>
+
+        <footer class="post__foot">
+          <div class="row row--flush">
+            <h2 class="label" data-work="Next essay" data-match="Next essay">Next essay</h2>
+            <div class="content">
+            <a class="tk" href="building-neighbourhood-search-from-supplier-hotel-data.html" aria-label="Read: Building Neighbourhood Search from Supplier Hotel Data">
+              <span class="tk__notch tk__notch--t"></span><span class="tk__notch tk__notch--b"></span>
+              <span class="tk__main">
+                <span class="tk__top"><span data-work="Essay · No. 009" data-match="Match report · No. 009">Essay · No. 009</span><time datetime="2026-11-28">28 Nov 2026</time></span>
+                <span class="tk__title">Building Neighbourhood Search from Supplier Hotel Data</span>
+                <span class="tk__fields tk__fields--work"><span class="f"><small>From</small><span>Supplier data</span></span><span class="f"><small>To</small><span>Neighbourhood</span></span><span class="f"><small>Topic</small><span>Search</span></span></span>
+                <span class="tk__vs">Area <b>vs</b> City</span>
+                <span class="tk__bar"><i aria-hidden="true"></i><code>/blog/building-neighbourhood-search-from-supplier-hotel-data</code></span>
+              </span>
+              <span class="tk__stub"><span class="tk__action">Read</span><span class="tk__no">ADMIT<br>ONE</span></span>
+            </a>
+            </div>
+          </div>
+          <div class="row row--flush">
+            <h2 class="label">Share</h2>
+            <div class="content">
+              <ul class="links links--inline">
+                <li><a class="link" href="https://www.linkedin.com/sharing/share-offsite/?url=https://thedrowsywinger.github.io/blog/fluid-motion-on-my-mac.html" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a class="link" href="https://twitter.com/intent/tweet?text=How%20I%20Made%20My%20Mac%20Feel%20More%20Fluid&amp;url=https://thedrowsywinger.github.io/blog/fluid-motion-on-my-mac.html" target="_blank" rel="noopener">X / Twitter</a></li>
+                <li><a class="link" href="index.html">All writing <span class="arrow" aria-hidden="true">→</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="foot foot--site">
+      <p class="foot__nav"><a class="link" href="../index.html">Home</a> · <a class="link" href="../portfolio.html">Work</a> · <a class="link" href="../blog/index.html">Writing</a> · <a class="link" href="../publications.html">Research</a></p>
+      <p><a class="link" href="mailto:abdullah.md.sarwar@gmail.com">Email</a> · <a class="link" href="https://github.com/thedrowsywinger" target="_blank" rel="noopener">GitHub</a> · <a class="link" href="https://www.linkedin.com/in/abdullah-md-sarwar/" target="_blank" rel="noopener">LinkedIn</a> · <a class="link" href="https://drive.google.com/file/d/1YnQN7jGuS_z25cZA5cOdOv-a0zBbXJ-p/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></p>
+      <p class="foot__end"><a class="link" href="../index.html?mode=match">The Matchday side <span class="arrow" aria-hidden="true">→</span></a><span class="foot__mark"><img src="../img/logo.svg" alt="" width="22" height="22">© 2026 Abdullah Md. Sarwar</span></p>
+    </footer>
+    <a class="peek" href="../blog/building-neighbourhood-search-from-supplier-hotel-data.html" aria-label="Next page: Building Neighbourhood Search from Supplier Hotel Data">
+      <span class="peek__hint"><span class="peek__arrow" aria-hidden="true">↓</span><span class="peek__say">Keep scrolling for the next page</span><span class="peek__go">Keep scrolling…</span></span>
+      <span class="peek__head"><span class="mini-portrait" aria-hidden="true"><img class="portrait__img portrait__img--work" src="../img/portrait-work.jpg" alt="" width="480" height="600" loading="lazy"></span><span class="site-id__name">Abdullah Sarwar</span></span>
+      <span class="peek__title">Building Neighbourhood Search from Supplier Hotel Data</span>
+      <i class="peek__fill" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <script src="../main.js"></script>
+  <script src="../v3.js"></script>
+</body>
+</html>
