@@ -16,7 +16,7 @@ KICKER = {"index": "Portfolio", "portfolio": "Work", "publications": "Research",
 
 
 def browser():
-    found = sorted(Path.home().glob(".cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell"))
+    found = sorted(Path.home().glob(".cache/ms-playwright/chromium_headless_shell-*/chrome-*/*headless_shell")) or sorted(Path.home().glob(".cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell"))
     if not found:
         sys.exit("No headless Chromium found. Install one with: npx playwright install chromium-headless-shell")
     return str(found[-1])
@@ -31,7 +31,7 @@ def main():
         in_blog = page.parent.name == "blog"
         slug = ("writing" if page.stem == "index" else page.stem) if in_blog else ("home" if page.stem == "index" else page.stem)
         if page.name == "index.html" and not in_blog:
-            title = "Senior Software Engineer. Public API lead at ShareTrip."
+            title = "Public API lead at ShareTrip. Backend for bookings, payments and pricing."
         kicker = ("Writing" if page.stem == "index" else "Essay") if in_blog else KICKER.get(page.stem, "")
         url = f"file://{TOOLS / 'og-card.html'}?kicker={quote(kicker)}&title={quote(title)}"
         target = OUT / "img" / "og" / f"{slug}.png"
