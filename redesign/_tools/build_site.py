@@ -446,7 +446,7 @@ def build_work():
         row("Education", "Academy",
             '          <p class="entry__title">North South University <span class="muted">· BSc, Computer Science and Engineering</span></p>', "edu-h"),
     ])
-    metas = ['<meta name="description" content="The work of Abdullah Md. Sarwar, Senior Software Engineer at ShareTrip and lead of its Public API team.">',
+    metas = ['<meta name="description" content="The work of Abdullah Md. Sarwar, who leads the Public API team at ShareTrip and builds the backend behind bookings, payments and pricing.">',
              '<meta name="author" content="Abdullah Md. Sarwar">']
     return page("", "Work · Abdullah Sarwar", metas,
                 '<link rel="canonical" href="https://thedrowsywinger.github.io/portfolio.html">', "work", main)
