@@ -3,7 +3,8 @@
 
 Copies the shared assets (styles.css, main.js, img/) into v3/ on the first run, rebuilds the
 v3 inner pages (blog, Work, Research, 404) from the pages in redesign/, and builds additional
-essays from Markdown in _tools/v3-essays/.
+essays from Markdown in _tools/v3-essays/. Hand-written parts of inner pages live in
+_tools/v3-pages/.
 
 Inner pages have no Workday | Matchday switch: the switch lives on the homepage only, and the
 inner pages always show the plain professional view. Rerun after build_site.py.
@@ -34,6 +35,7 @@ NEXT = {
     "blog/index.html": ("Research", "publications.html"),
     "publications.html": ("Home", "index.html"),
 }
+ARCHIVED = "why-db-optimization-is-not-always-the-best-solution.html"
 # essays that are also a case on the homepage
 CASE_BACK = {"making-booking-retries-safe.html", "optimizing-hotel-search-performance.html"}
 
@@ -126,7 +128,7 @@ def work_page(html):
       <section class="row reveal" aria-labelledby="more-h">
         <h2 class="label" id="more-h">Elsewhere</h2>
         <div class="content">
-          <p class="more more--pair"><a class="link" href="index.html?mode=work#work">Three cases, on the home page <span class="arrow" aria-hidden="true">→</span></a><a class="link" href="index.html?mode=work#toolkit">Toolkit <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p class="more more--pair"><a class="link" href="index.html?mode=work#work">Selected work, on the home page <span class="arrow" aria-hidden="true">→</span></a><a class="link" href="index.html?mode=work#toolkit">Toolkit <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </section>
 '''
@@ -135,39 +137,55 @@ def work_page(html):
     return html
 
 
-STOP_YEARS = {"Alter F4": "2020", "Early Advantage Bangladesh": "2020 – 21", "mPower Social Enterprise": "2021 – 22"}
-SHORT = {"Early Advantage Bangladesh": "Early Advantage", "mPower Social Enterprise": "mPower"}
+CASE_STUDIES = Path(__file__).resolve().parent / "v3-pages" / "case-studies.html"
 
 
-def career_timeline(html):
-    """Replace the 'Earlier' list with a timeline: four stops, oldest first, each opening its own panel."""
+def case_studies():
+    """The Case studies section of the Work page, from _tools/v3-pages/case-studies.html. Empty without the file.
+
+    The file may be a whole <section>, or only the content that goes inside one.
+    """
+    if not CASE_STUDIES.exists():
+        return ""
+    body = CASE_STUDIES.read_text().strip()
+    if not body:
+        return ""
+    if not re.match(r"(<!--.*?-->\s*)*<section\b", body, re.S):
+        body = ('<section class="row reveal" aria-labelledby="cases-h">\n'
+                '        <h2 class="label" id="cases-h">Case studies</h2>\n'
+                f'        <div class="content">\n{body}\n        </div>\n      </section>')
+    return "      " + body + "\n"
+
+
+def career(html):
+    """One plain career list, newest first, under the case studies and above the rest of the page."""
     section = re.search(r'\s*<section class="row reveal" aria-labelledby="earlier-h">.*?</section>', html, re.S)
     assert section, "Work page: 'Earlier' row not found"
     roles = re.findall(r'<p class="entry__title">(.*?) <span class="muted">· (.*?)</span></p>\s*<p class="entry__meta">(.*?)</p>\s*<p class="entry__text">(.*?)</p>', section.group(0), re.S)
     assert len(roles) == 3, len(roles)
-    roles = roles[::-1] + [("ShareTrip", "Senior Software Engineer · Public API lead", "Nov 2022 – now",
-                            "Backend for the public gateways and every product above, for consumers, B2B and B2E.")]
-    stops, panels = [], []
-    for i, (org, role, dates, text) in enumerate(roles):
-        now = org == "ShareTrip"
-        stops.append(f'<button class="timeline__stop{" is-now" if now else ""}" type="button" role="tab" id="tl-t{i}" aria-controls="tl-p{i}" aria-selected="{str(now).lower()}">'
-                     f'<b>{SHORT.get(org, org)}</b><span>{STOP_YEARS.get(org, "2022 – now")}</span></button>')
-        panels.append(f'<div class="timeline__panel entry" role="tabpanel" id="tl-p{i}" aria-labelledby="tl-t{i}">\n'
-                      f'              <p class="entry__title">{org} <span class="muted">· {role}</span></p>\n'
-                      f'              <p class="entry__meta">{dates}</p>\n              <p class="entry__text">{text}</p>\n            </div>')
-    block = f'''
-      <section class="row reveal" aria-labelledby="career-h">
+    roles.insert(0, ("ShareTrip", "Senior Software Engineer · Public API lead", "Nov 2022 – now",
+                     "Backend for flights, hotels, visa, holidays, e-commerce, mobile recharge and bill payments, for consumers, B2B and B2E."))
+    items = "".join(f"""
+            <li class="entry career__role">
+              <p class="entry__meta">{dates}</p>
+              <div>
+                <p class="entry__title">{org} <span class="muted">· {role}</span></p>
+                <p class="entry__text">{text}</p>
+              </div>
+            </li>""" for org, role, dates, text in roles)
+    block = f'''      <section class="row reveal" aria-labelledby="career-h">
         <h2 class="label" id="career-h">Career</h2>
         <div class="content">
-          <div class="timeline scene-observe" data-timeline>
-            <div class="timeline__track" role="tablist" aria-label="Career, oldest first">
-              {(chr(10) + "              ").join(stops)}
-            </div>
-            {(chr(10) + "            ").join(panels)}
-          </div>
+          <ol class="entries career">{items}
+          </ol>
         </div>
-      </section>'''
-    return html.replace(section.group(0), block)
+      </section>
+'''
+    html = html.replace(section.group(0), "")
+    html, n = re.subn(r'(      <section class="row reveal" aria-labelledby="team-h">)',
+                      lambda m: case_studies() + block + "\n" + m.group(1), html, count=1)
+    assert n == 1, "Work page: team row not found"
+    return html
 
 
 COVERS = {
@@ -178,28 +196,72 @@ COVERS = {
 }
 
 
-def writing_index(html):
-    """The two main essays get a cover: the same small diagram as their case on the homepage."""
-    cards = "".join(f'''
+FEATURED = 3    # the newest essays get a card with a cover; the rest go on the board
+
+
+def read_essay(path):
+    """The facts the Writing page shows, read from a built essay page, so the list cannot drift."""
+    html = path.read_text()
+    return {"href": path.name,
+            "title": re.search(r'<h1 class="post__title">(.*?)</h1>', html, re.S).group(1),
+            "published": re.search(r'<p class="post__strip">.*?<time datetime="([\d-]+)"', html, re.S).group(1),
+            "no": re.search(r'<p class="post__strip">.*?No\. (\d+)', html, re.S).group(1),
+            "kicker": re.search(r'<p class="post__kicker">(.*?)</p>', html, re.S).group(1),
+            "topic": text_of(re.search(r'<ul class="post__tags"[^>]*>\s*<li>(.*?)</li>', html, re.S).group(1))}
+
+
+def plain_cover(essay):
+    """A cover for an essay without a diagram: its route, as on its ticket, or its topic alone."""
+    spec = ESSAY_BY_SLUG.get(essay["href"].removesuffix(".html"))
+    if not spec:
+        return f'<p class="cover-route"><span><small>Topic</small>{essay["topic"]}</span></p>'
+    (from_key, start), (to_key, end) = spec["ticket"][:2]
+    return (f'<p class="cover-route"><span><small>{from_key}</small>{start}</span><i></i>'
+            f'<span><small>{to_key}</small>{end}</span></p>')
+
+
+def essay_card(essay):
+    href = essay["href"]
+    art, sub = (COVERS[href][3], COVERS[href][2]) if href in COVERS else (plain_cover(essay), essay["kicker"])
+    morph = f' style="view-transition-name: {COVER_NAMES[href]}"' if href in COVER_NAMES else ""
+    return f'''
             <a class="essay-card" href="{href}">
-              <div class="card__stage essay-card__cover scene-observe" aria-hidden="true" style="view-transition-name: {COVER_NAMES[href]}">{art}</div>
-              <span class="essay-card__meta">{meta}</span>
-              <span class="essay-card__title">{title}</span>
+              <div class="card__stage essay-card__cover scene-observe" aria-hidden="true"{morph}>{art}</div>
+              <span class="essay-card__meta">Essay · No. {essay["no"]} · <time datetime="{essay["published"]}">{fmt_date(essay["published"])}</time></span>
+              <span class="essay-card__title">{essay["title"]}</span>
               <span class="essay-card__sub">{sub}</span>
-            </a>''' for href, (meta, title, sub, art) in COVERS.items())
+            </a>'''
+
+
+def essay_board(essays):
+    rows = "".join(f'''
+                    <li class="board__row"><time datetime="{e["published"]}">{fmt_date(e["published"])}</time><a class="link" href="{e["href"]}">{e["title"]}</a><span class="board__status">{e["topic"]}</span></li>'''
+                   for e in essays)
+    return f'''
+      <section class="row reveal" aria-labelledby="earlier-h">
+        <h2 class="label" id="earlier-h">Earlier essays</h2>
+        <div class="content">
+          <div class="board board--essays flipboard scene-observe">
+                  <p class="board__head" aria-hidden="true"><span>Date</span><span>Essay</span><span>Topic</span></p>
+                  <ol class="board__rows">{rows}
+                  </ol>
+                </div>
+        </div>
+      </section>
+'''
+
+
+def writing_index(html, essays):
+    """One list of every essay, newest first: cards for the newest few, then the board."""
+    essays = sorted(essays, key=lambda e: (e["published"], e["no"]), reverse=True)
+    cards = "".join(essay_card(e) for e in essays[:FEATURED])
     html, n = re.subn(r'<div class="tickets tickets--spaced">.*?</a>\s*</div>', lambda m: '<div class="essay-cards">' + cards + "\n          </div>", html, count=1, flags=re.S)
     assert n == 1, "Writing index: tickets not found"
-    html, n = re.subn(r'(\n\s*<section class="row reveal" aria-labelledby="y\d{4}">)', lambda m: "\n" + notes_row().rstrip("\n") + m.group(1), html, count=1)
-    assert n == 1, "Writing index: first year row not found"
-    html, n = re.subn(r'(\n\s*<section class="row reveal" aria-labelledby="notes-h">)', lambda m: "\n" + board_row().rstrip("\n") + m.group(1), html, count=1)
-    assert n == 1, "Writing index: notes row not found"
-    for spec in V3_ESSAYS:     # essays that exist only in v3 join the list of their year
-        title = re.search(r"^# (.*)$", (Path(__file__).resolve().parent / "v3-essays" / f"{spec['slug']}.md").read_text(), re.M).group(1)
-        item = (f'<li><span class="list__main"><a class="link" href="{spec["slug"]}.html">{title}</a><span class="list__sub">{spec["kicker"]}</span></span>'
-                f'<time class="list__meta" datetime="{spec["published"]}">{fmt_date(spec["published"])}</time></li>')
-        anchor = f'aria-labelledby="y{spec["published"][:4]}">'
-        at = html.index('<ol class="list list--first">', html.index(anchor)) + len('<ol class="list list--first">')
-        html = html[:at] + item + html[at:]
+    html, n = re.subn(r'\n\s*<section class="row reveal" aria-labelledby="y\d{4}">.*?</section>', "", html, flags=re.S)
+    assert n, "Writing index: year rows not found"
+    rest = essay_board(essays[FEATURED:]) + notes_row()
+    html, n = re.subn(r"(\n    </main>)", lambda m: "\n" + rest.rstrip("\n") + m.group(1), html, count=1)
+    assert n == 1, "Writing index: main not found"
     return html
 
 
@@ -560,7 +622,7 @@ def v3_essay(spec, shell, ticket_html):
 
 
 # ---------------------------------------------------------------------------------------------
-# The board: published essays only. Planned essays stay private until they are published.
+# The homepage's Matchday board: published essays only. Planned essays stay private until they are published.
 # ---------------------------------------------------------------------------------------------
 PUBLISHED = [   # newest first; the first row flips from its old status when the board is reached
     ("Making macOS Feel More Fluid", "fluid-motion-on-my-mac.html"),
@@ -574,7 +636,7 @@ PUBLISHED = [   # newest first; the first row flips from its old status when the
 
 
 def board(base, match):
-    """base is the path from the page to v3/blog/. Workday: Published. Matchday: results."""
+    """base is the path from the page to v3/blog/."""
     done, was = ("Result", "Fixture") if match else ("Published", "Next")
     rows = []
     for i, (title, href) in enumerate(PUBLISHED):
@@ -585,17 +647,6 @@ def board(base, match):
             f'                  <p class="board__head"><span>{label}</span><span>Status</span></p>\n'
             f'                  <ol class="board__rows">\n                    ' + "\n                    ".join(rows) + "\n                  </ol>\n"
             f'                </div>')
-
-
-def board_row():
-    return f'''
-      <section class="row reveal" aria-labelledby="board-h">
-        <h2 class="label" id="board-h">Published</h2>
-        <div class="content">
-          {board("", False)}
-        </div>
-      </section>
-'''
 
 
 def peek(base, label, target):
@@ -636,17 +687,20 @@ def main():
     for name in ("portfolio.html", "publications.html", "404.html"):
         html = convert((SRC / name).read_text(), "")
         if name == "portfolio.html":
-            html = career_timeline(work_page(html))
+            html = career(work_page(html))
         if name == "404.html":
             html = lost_page(html)
         (OUT / name).write_text(finish(html, "", name))
     shutil.copy2(SRC / "technical_reports.html", OUT / "technical_reports.html")
+    built = []      # the essays listed on the Writing page
     for page in sorted((SRC / "blog").glob("*.html")):
-        html = essay(convert(page.read_text(), "../"), page.name)
         if page.name == "index.html":
-            html = writing_index(html)
-        if page.name == "why-db-optimization-is-not-always-the-best-solution.html":   # archived: kept at its URL, not indexed
+            continue
+        html = essay(convert(page.read_text(), "../"), page.name)
+        if page.name == ARCHIVED:   # kept at its URL, not listed, not indexed
             html = html.replace("<title>", '<meta name="robots" content="noindex">\n  <title>', 1)
+        else:
+            built.append(page.name)
         (OUT / "blog" / page.name).write_text(finish(html, "../", f"blog/{page.name}"))
 
     # Essays that exist only in v3, in the format of "Making Booking Retries Safe".
@@ -657,6 +711,12 @@ def main():
         html, _ = v3_essay(spec, essay_shell, ticket_html)
         name = spec["slug"] + ".html"
         (OUT / "blog" / name).write_text(finish(essay(html, name), "../", f"blog/{name}"))
+        built.append(name)
+
+    # The Writing page comes last: it reads the essays built above.
+    html = essay(convert((SRC / "blog" / "index.html").read_text(), "../"), "index.html")
+    html = writing_index(html, [read_essay(OUT / "blog" / name) for name in built])
+    (OUT / "blog" / "index.html").write_text(finish(html, "../", "blog/index.html"))
 
     # The homepage is hand-written; it only takes the shared footer from here.
     home = OUT / "index.html"
