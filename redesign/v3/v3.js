@@ -731,43 +731,6 @@ var siteBase = new URL('.', document.currentScript.src).href;
     return { main: demo.querySelector('.demo__btn'), reset: demo.querySelector('.demo__reset'), log: demo.querySelector('.demo__log'), stage: demo.querySelector('.demo__stage') };
   }
 
-  // ---------- Demo: one shared bucket, or one bucket for each caller ----------
-  document.querySelectorAll('[data-rate-demo]').forEach(function (demo) {
-    var ui = demoParts(demo);
-    var slider = demo.querySelector('input[type="range"]');
-    var out = demo.querySelector('output');
-    var rows = Array.prototype.slice.call(demo.querySelectorAll('.rate__rows li'));
-    var SHARED = 15, OWN = 5, SCALE = 30;
-    var own = false;
-    function draw() {
-      var busy = Number(slider.value);
-      out.textContent = busy + '/s';
-      var asked = rows.map(function (row) { return row.dataset.req === 'busy' ? busy : Number(row.dataset.req); });
-      var total = asked.reduce(function (a, b) { return a + b; }, 0);
-      var bounced = 0;
-      rows.forEach(function (row, i) {
-        var pass = own ? Math.min(asked[i], OWN) : (total <= SHARED ? asked[i] : Math.floor(asked[i] * SHARED / total));
-        var bounce = asked[i] - pass;
-        if (i > 0) bounced += bounce;
-        row.querySelector('b').style.width = (pass / SCALE * 100) + '%';
-        row.querySelector('em').style.width = (bounce / SCALE * 100) + '%';
-        row.querySelector('small').textContent = bounce ? pass + ' pass · ' + bounce + ' bounce' : pass + ' pass';
-        row.classList.toggle('is-bad', bounce > 0);
-      });
-      ui.main.setAttribute('aria-pressed', String(own));
-      ui.main.textContent = own ? 'Go back to one shared bucket' : 'Give each caller its own bucket';
-      var over = own ? busy > OWN : total > SHARED;
-      ui.log.textContent = own
-        ? (over ? 'Each caller has a bucket of ' + OWN + ' per second. Only the busy caller bounces.' : 'Each caller has a bucket of ' + OWN + ' per second. Nobody bounces.')
-        : (over ? 'One bucket of ' + SHARED + ' per second for everyone. ' + (bounced ? 'The normal callers bounce too.' : 'The busy caller bounces.') : 'One bucket of ' + SHARED + ' per second for everyone. The traffic fits, for now.');
-    }
-    slider.addEventListener('input', draw);
-    ui.main.addEventListener('click', function () { own = !own; draw(); });
-    ui.reset.addEventListener('click', function () { own = false; slider.value = 18; draw(); });
-    demo.setRateMode = function (mode) { own = mode === 'own'; draw(); };
-    draw();
-  });
-
   // ---------- Demo: count the round trips ----------
   document.querySelectorAll('[data-trips-demo]').forEach(function (demo) {
     var ui = demoParts(demo);

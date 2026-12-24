@@ -761,7 +761,7 @@ html:not([data-mode="match"]) main > .row.work-only:first-of-type { border-top: 
 .demo__stats dt { font: 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .demo__stats dd { margin: 1px 0 0; font: 600 17px var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); }
 .demo__stats dd.bump { animation: stat-bump .35s var(--ease-out); }
-.demo__stats dd.is-bad { color: #d9534a; }
+.demo__stats dd.is-bad { color: var(--stale-ink); }
 @keyframes stat-bump { 40% { transform: scale(1.25); } }
 
 /* ---------- Search race: the same chunks, two schedules ---------- */
@@ -868,18 +868,6 @@ html.calm .switch-lights { display: none; }
 .post__body .demo .demo__opts { font: 500 12px var(--mono); }
 .post__body .demo code { font-size: .92em; }
 
-/* ---------- Rate limits ---------- */
-.rate__slider { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; font-size: 12px; }
-.rate__slider input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); margin: 2px 0 6px; }
-.rate__slider output { font: 600 12px var(--mono); color: var(--ink); }
-.rate__rows { display: grid; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
-.rate__rows li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 12px; }
-.rate__rows i { grid-column: 1 / -1; display: flex; height: 7px; border-radius: 2px; background: var(--chip); overflow: hidden; }
-.rate__rows b { background: var(--accent); transition: width var(--t-select) var(--ease-out); }
-.rate__rows em { background: #d9534a; transition: width var(--t-select) var(--ease-out); }
-.rate__rows small { font: 12px var(--mono); color: var(--muted); }
-.rate__rows li.is-bad small { color: #d9534a; }
-
 /* ---------- Round trips ---------- */
 .case__demos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .trips__count { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; }
@@ -906,7 +894,7 @@ html.calm .switch-lights { display: none; }
 .quotes__q { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunk); font-size: 12px; color: var(--muted); }
 .quotes__q b { font: 600 26px/1.1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
 .has-pile .quotes__q--bad { border-color: #d9534a; }
-.has-pile .quotes__q--bad b { color: #d9534a; }
+.has-pile .quotes__q--bad b { color: var(--stale-ink); }
 .is-fixed .quotes__q--good { border-color: var(--accent); }
 
 /* ---------- Broker in three deploys ---------- */
@@ -939,13 +927,10 @@ html.calm .switch-lights { display: none; }
 .ladder__table em { grid-column: 3; grid-row: 1 / span 2; align-self: center; padding: 2px 8px; border-radius: 99px; background: var(--green-soft); font: 500 12px var(--mono); font-style: normal; color: var(--ink-2); white-space: nowrap; }
 @media (max-width: 560px) { .ladder { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- B2 and F13: the tempting answer. The strike draws, then the reason arrives. ---------- */
+/* ---------- B2 and F13: the tempting answer. The strike draws; the reason is always readable. ---------- */
 .tempt s { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0 1.5px; color: var(--muted); }
 html:not(.js) .tempt s, .tempt.struck s { background-size: 100% 1.5px; transition: background-size .7s var(--ease-out); }
-.js .tempt:not(.struck) .tempt__why { opacity: 0; }
-.tempt.struck .tempt__why { transition: opacity var(--t-panel) var(--ease-out) .65s; }
 
-/* ---------- F4: cases as steps (wide screens) ---------- */
 @media (max-width: 760px) { .case__demos { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- F5: the case diagram, the essay card and the essay cover are one object across pages ---------- */
@@ -1030,7 +1015,7 @@ html:not(.js) .tempt s, .tempt.struck s { background-size: 100% 1.5px; transitio
 .threads__short li:nth-child(2) { --k: 1; } .threads__short li:nth-child(3) { --k: 2; } .threads__short li:nth-child(4) { --k: 3; } .threads__short li:nth-child(5) { --k: 4; }
 .threads.play figcaption { animation: note-in .4s var(--ease-out) 4.9s both; }
 
-@media print { .peek, .link-card, .calm-btn, .resume-slot, .case__demos, .board, .tempt__why { display: none !important; } .tempt s { background-size: 100% 1.5px; } }
+@media print { .peek, .link-card, .calm-btn, .resume-slot, .case__demos, .board--match, .try { display: none !important; } .tempt s { background-size: 100% 1.5px; } }
 
 /* ---------- Projects: PadelHub BD ---------- */
 .case__intro { margin: -4px 0 16px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
@@ -1175,14 +1160,15 @@ html:not(.js) .tempt s, .tempt.struck s { background-size: 100% 1.5px; transitio
 [data-theme="light"] :is(.mv-foot b, .ftboard__tag, .dugout small, .bench small) { color: #f3e6b4; }
 [data-theme="light"] .theatre { color: var(--match-ink); }
 [data-theme="light"] .board--match .board__head { color: rgba(243, 239, 228, .82); }
-.sub { padding: 6px 0; margin: -6px 0; }
-.formation { min-height: 26px; }
+.sub { min-width: 24px; padding: 6px 0; margin: -6px 0; }
+.formation, .mv-next { min-height: 26px; }
 
 /* Targets a finger can hit */
 .site-nav a, .foot a.link, .links a.link { display: inline-block; min-height: 24px; }
 .toolkit-proof .link, .off__aside .link { display: inline-block; min-height: 24px; }
 .demo__reset { min-height: 28px; padding: 4px 6px; }
 .demo__opt input, .lead-demo__checks input { width: 18px; height: 18px; }
+.demo__opt, .lead-demo__checks label { min-height: 28px; }
 .theme-btn, .calm-btn { width: 36px; height: 36px; }
 .jump-btn { height: 36px; }
 @media (pointer: coarse) {
@@ -1204,8 +1190,7 @@ html:not(.js) .tempt s, .tempt.struck s { background-size: 100% 1.5px; transitio
   .xp-more { flex-wrap: wrap; }
   .pl { font-size: 12px; }
 }
-||||||| e8031e8
-=======
+
 /* inner pages 2026-12 */
 /* Nothing under 12px. */
 .page--inner :is(.label, h1.label, .jump-btn, .next-page small, .peek__hint, .essay-card__meta, .board__head, .board__status,
@@ -1253,3 +1238,11 @@ body:has(.page--inner) :is(.jump a small, .jump__hint) { font-size: 12px; }
 .career__role .entry__text { margin-top: 4px; }
 @media (max-width: 680px) { .career__role { grid-template-columns: minmax(0, 1fr); } }
 /* end inner pages 2026-12 */
+
+/* Without JavaScript the demos stay hidden, so their summary lines go too. */
+html:not(.js) .try { display: none; }
+@media print {
+  .board--essays { padding: 0; border: 0; background: none; }
+  .js .board--essays .board__row, .board--essays .board__row { opacity: 1 !important; animation: none !important; }
+  .board--essays :is(.board__head, .board__row > time, .board__row > a, .board__status) { background: none; box-shadow: none; color: #1a1714 !important; }
+}

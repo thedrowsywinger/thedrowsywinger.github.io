@@ -59,6 +59,7 @@
     }
   };
   let active = null;
+  let picked = false;   // true once the reader, not the page, chose a demo
   let pending = [];
   let generation = 0;
   let ghost = null;
@@ -131,6 +132,7 @@
   }
   function open(key, scroll) {
     if (!contexts[key]) return;
+    picked = true;
     const show = () => {
       select(key);
       if (scroll) {
@@ -403,7 +405,17 @@
     if (match && contexts[match[1]]) open(match[1], true);
   }
   window.addEventListener('hashchange', followHash);
-  wide.addEventListener('change', () => { if (wide.matches && !active) select('pricing', false); else place(); });
+  wide.addEventListener('change', () => {
+    if (wide.matches && !active) { select('pricing', false); return; }
+    if (!wide.matches && !picked && active) {   // the page opened it, so a narrow screen closes it again
+      stop();
+      active = null;
+      stage.hidden = true;
+      choices.forEach(button => { button.setAttribute('aria-pressed', 'false'); button.setAttribute('aria-expanded', 'false'); });
+      return;
+    }
+    place();
+  });
   motion.addEventListener('change', () => select(active, false));
   document.addEventListener('modechange', () => {
     // A hidden Workday demo must not keep doing work in Matchday.
