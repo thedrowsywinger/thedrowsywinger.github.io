@@ -103,8 +103,8 @@ def site_header(base, current):
         <span class="site-id__name">Abdullah Sarwar</span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        {nav('writing', 'Writing')}
         {nav('work', 'Work')}
+        {nav('writing', 'Writing')}
         {nav('research', 'Research')}
       </nav>
       <div class="controls">
@@ -293,7 +293,7 @@ def build_blog_index(parsed):
     years = {}
     for p in listed:
         years.setdefault(parsed[p["slug"]]["published"][:4], []).append(p)
-    rows = [row("Departures", "Fixtures", f"""          <p class="lead">Notes on backend engineering: keeping bookings safe under retries, running work concurrently, routing messages between services, authentication, and local development setup.</p>
+    rows = [row("Departures", "Fixtures", f"""          <p class="lead">Essays on backend engineering: bookings, search, messaging, databases, logs and authentication. Some are about setting up a development machine, on Windows or a Mac.</p>
           <div class="tickets tickets--spaced">
             {featured}
           </div>""", "writing-h", first=True, heading="h1")]
@@ -304,9 +304,9 @@ def build_blog_index(parsed):
             f'<time class="list__meta" datetime="{parsed[p["slug"]]["published"]}">{fmt_date(parsed[p["slug"]]["published"])}</time></li>'
             for p in posts)
         rows.append(row(year, f"Season {year}", f'          <ol class="list list--first">{items}</ol>', f"y{year}"))
-    metas = ['<meta name="description" content="Writing by Abdullah Md. Sarwar on backend engineering: booking safety, concurrency, authentication, and development setup.">',
+    metas = ['<meta name="description" content="Essays by Abdullah Md. Sarwar on backend engineering, from bookings, search and messaging to logs and authentication, and on development setup.">',
              '<meta name="author" content="Abdullah Md. Sarwar">']
-    return page("../", "Writing · Abdullah Sarwar", metas,
+    return page("../", "Essays on backend engineering · Abdullah Sarwar", metas,
                 '<link rel="canonical" href="https://thedrowsywinger.github.io/blog/">', "writing", "\n\n".join(rows))
 
 
@@ -335,7 +335,7 @@ def build_research():
     ])
     metas = ['<meta name="description" content="Research by Abdullah Md. Sarwar: peer-reviewed papers in natural language processing and data mining, and technical reports.">',
              '<meta name="author" content="Abdullah Md. Sarwar">']
-    return page("", "Research · Abdullah Sarwar", metas,
+    return page("", "Research papers and technical reports · Abdullah Sarwar", metas,
                 '<link rel="canonical" href="https://thedrowsywinger.github.io/publications.html">', "research", main)
 
 
@@ -386,9 +386,9 @@ def build_work():
         # ("Talvette", "Consultant Backend Engineer, part-time", "May – Dec 2024",
         #  "APIs for a recruitment platform: candidate, job-post, and company workflows; candidate matching; profile filters; role-based access; API documentation."),
         ("mPower Social Enterprise", "Software Engineer", "May 2021 – Oct 2022",
-         "Systems across humanitarian, agricultural, and financial work: an agricultural stock and distribution ERP, a relief-tracking platform with QR codes, an emissions-survey dashboard, a nutrition content platform, and a cattle-insurance app with image recognition."),
+         "Humanitarian, agricultural and financial systems: a stock and distribution ERP, relief tracking with QR codes, and a cattle-insurance app."),
         ("Early Advantage Bangladesh", "Software Engineer", "Jul 2020 – Apr 2021",
-         "The backend of an SME management platform: contracts, inventory, e-invoicing, cash planning, analytics, and accounts (Django, PostgreSQL)."),
+         "The backend of an SME management platform: contracts, inventory, e-invoicing and accounts (Django, PostgreSQL)."),
         ("Alter F4", "Software Engineer", "Jan – Jul 2020",
          "A content management backend with authorization and media uploads (Django)."),
     ]
@@ -448,7 +448,7 @@ def build_work():
     ])
     metas = ['<meta name="description" content="The work of Abdullah Md. Sarwar, who leads the Public API team at ShareTrip and builds the backend behind bookings, payments and pricing.">',
              '<meta name="author" content="Abdullah Md. Sarwar">']
-    return page("", "Work · Abdullah Sarwar", metas,
+    return page("", "Work and case studies · Abdullah Sarwar", metas,
                 '<link rel="canonical" href="https://thedrowsywinger.github.io/portfolio.html">', "work", main)
 
 
@@ -478,8 +478,8 @@ def build_404():
         <p class="lead">The link may be old, or the page may have moved. Try one of these instead.</p>
         <ul class="links links--inline lost__links">
           <li><a class="link" href="index.html">Home</a></li>
-          <li><a class="link" href="blog/index.html">Writing</a></li>
           <li><a class="link" href="portfolio.html">Work</a></li>
+          <li><a class="link" href="blog/index.html">Writing</a></li>
           <li><a class="link" href="publications.html">Research</a></li>
         </ul>
       </section>"""

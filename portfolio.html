@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="The work of Abdullah Md. Sarwar, who leads the Public API team at ShareTrip and builds the backend behind bookings, payments and pricing.">
   <meta name="author" content="Abdullah Md. Sarwar">
-  <meta property="og:title" content="Work · Abdullah Sarwar">
+  <meta property="og:title" content="Work and case studies · Abdullah Sarwar">
   <meta property="og:description" content="The work of Abdullah Md. Sarwar, who leads the Public API team at ShareTrip and builds the backend behind bookings, payments and pricing.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://thedrowsywinger.github.io/img/og/portfolio.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://thedrowsywinger.github.io/portfolio.html">
-  <title>Work · Abdullah Sarwar</title>
+  <title>Work and case studies · Abdullah Sarwar</title>
   <link rel="canonical" href="https://thedrowsywinger.github.io/portfolio.html">
   <link rel="icon" type="image/svg+xml" href="img/logo.svg">
   <script>
@@ -35,8 +35,8 @@
         <span class="site-id__name">Abdullah Sarwar</span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a class="link" href="blog/index.html">Writing</a>
         <a class="link" href="portfolio.html" aria-current="page">Work</a>
+        <a class="link" href="blog/index.html">Writing</a>
         <a class="link" href="publications.html">Research</a>
       </nav>
       <div class="controls">
@@ -55,6 +55,114 @@
         </div>
       </section>
 
+      <section class="row reveal" aria-labelledby="cases-h">
+        <h2 class="label" id="cases-h">Case studies</h2>
+        <div class="content">
+<article class="case" id="case-rebuild">
+            <div class="case__body">
+              <p class="case__kicker">ShareTrip · Shop, top-up and bills</p>
+              <h3 class="case__title">Rebuilding three products as one service</h3>
+              <p class="case__result"><b>Result</b> The new service has carried live traffic for the shop, mobile top-up and bill payment since August 2026.</p>
+              <dl class="case__facts">
+                <dt>Problem</dt>
+                <dd>Payment, database and email work sat together in a few large services. A small change in one product could touch the others.</dd>
+                <dt>The tempting answer</dt>
+                <dd class="tempt"><s>Refactor the old service in place.</s> <span class="tempt__why">The old structure stays, and every step has to ship inside it.</span></dd>
+                <dt>What we did</dt>
+                <dd>We started a new service and used the old one as the reference for behaviour. Each product has its own domain. All three share the code for payments, supplier calls and notifications. Apps kept the same response format. Traffic moved in one switch, with a way back.</dd>
+                <dt>My part</dt>
+                <dd>I wrote the foundation and much of the shop. A small team built the rest with me.</dd>
+              </dl>
+            </div>
+            <div class="case__side">
+              <div class="card__stage case__stage stack3 scene-observe" aria-hidden="true">
+                <div class="stack3__top"><span>shop</span><span>top-up</span><span>bills</span></div>
+                <div class="stack3__base">payments · suppliers · notifications</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" id="case-search">
+            <div class="case__body">
+              <p class="case__kicker">ShareTrip · Hotel search</p>
+              <h3 class="case__title">Speeding up hotel search</h3>
+              <p class="case__result"><b>Result</b> First results appear while the rest of the search continues.</p>
+              <dl class="case__facts">
+                <dt>Problem</dt>
+                <dd>Search processed hotel IDs in chunks, one after another, so later chunks waited for earlier ones.</dd>
+                <dt>The tempting answer</dt>
+                <dd class="tempt"><s>Run the calls inside each chunk concurrently, and keep the loop.</s> <span class="tempt__why">A loop that awaits each complete chunk still makes the later chunks wait.</span></dd>
+                <dt>What we did</dt>
+                <dd>The search returns a session at once and fills it in the background. Chunks run concurrently within a bound, smaller early chunks bring first results sooner, and shared counts update atomically.</dd>
+              </dl>
+              <p class="more"><a class="link" href="blog/optimizing-hotel-search-performance.html">Read the write-up <span class="arrow" aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="case__side">
+            <div class="card__stage case__stage scene-observe" aria-hidden="true" style="view-transition-name: cover-search">
+              <div class="trace">
+                <div>chunk 1<i style="width:18%"></i></div>
+                <div>chunk 2<i style="width:28%;margin-left:8%;animation-delay:.15s"></i></div>
+                <div>chunk 3<i style="width:44%;margin-left:16%;animation-delay:.3s"></i></div>
+                <div>chunk 4<i style="width:62%;margin-left:24%;animation-delay:.45s"></i></div>
+              </div>
+            </div>
+            </div>
+            <details class="try"><summary>Try it: run the search both ways</summary>
+            <div class="demo race" data-race hidden>
+              <p class="demo__head"><span class="demo__title">Try it</span><span class="demo__tag">Example values</span></p>
+              <div class="demo__stage">
+                <div class="race__lane" data-first="900" data-done="3600">
+                  <p class="race__name">One chunk after another <b></b></p>
+                  <div class="race__bars" aria-hidden="true"><i style="--s:0s;--d:.9s"></i><i style="--s:.9s;--d:.9s"></i><i style="--s:1.8s;--d:.9s"></i><i style="--s:2.7s;--d:.9s"></i></div>
+                </div>
+                <div class="race__lane" data-first="450" data-done="1800">
+                  <p class="race__name">Two chunks at a time, small chunk first <b></b></p>
+                  <div class="race__bars" aria-hidden="true"><i class="race__small" style="--s:0s;--d:.45s"></i><i style="--s:0s;--d:.9s"></i><i style="--s:.45s;--d:.9s"></i><i style="--s:.9s;--d:.9s"></i></div>
+                </div>
+              </div>
+              <p class="demo__row"><button class="demo__btn" type="button">Run the search</button><button class="demo__reset" type="button">Reset</button></p>
+              <p class="demo__log" aria-live="polite">Each bar is one chunk of hotel IDs. The timings are not measured.</p>
+            </div>
+            </details>
+          </article>
+        </div>
+      </section>
+      <section class="row reveal" aria-labelledby="career-h">
+        <h2 class="label" id="career-h">Career</h2>
+        <div class="content">
+          <ol class="entries career">
+            <li class="entry career__role">
+              <p class="entry__meta">Nov 2022 – now</p>
+              <div>
+                <p class="entry__title">ShareTrip <span class="muted">· Senior Software Engineer · Public API lead</span></p>
+                <p class="entry__text">Backend for flights, hotels, visa, holidays, e-commerce, mobile recharge and bill payments, for consumers, B2B and B2E.</p>
+              </div>
+            </li>
+            <li class="entry career__role">
+              <p class="entry__meta">May 2021 – Oct 2022</p>
+              <div>
+                <p class="entry__title">mPower Social Enterprise <span class="muted">· Software Engineer</span></p>
+                <p class="entry__text">Humanitarian, agricultural and financial systems: a stock and distribution ERP, relief tracking with QR codes, and a cattle-insurance app.</p>
+              </div>
+            </li>
+            <li class="entry career__role">
+              <p class="entry__meta">Jul 2020 – Apr 2021</p>
+              <div>
+                <p class="entry__title">Early Advantage Bangladesh <span class="muted">· Software Engineer</span></p>
+                <p class="entry__text">The backend of an SME management platform: contracts, inventory, e-invoicing and accounts (Django, PostgreSQL).</p>
+              </div>
+            </li>
+            <li class="entry career__role">
+              <p class="entry__meta">Jan – Jul 2020</p>
+              <div>
+                <p class="entry__title">Alter F4 <span class="muted">· Software Engineer</span></p>
+                <p class="entry__text">A content management backend with authorization and media uploads (Django).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <section class="row reveal" aria-labelledby="team-h">
         <h2 class="label" id="team-h" data-work="Public API team" data-match="The squad">Public API team</h2>
         <div class="content">
@@ -69,39 +177,6 @@
           <ul class="plain-list"><li>A coupon engine with inclusive and exclusive rules across services and brands.</li><li>B2B visa services, travel insurance, and virtual card management.</li><li>AI travel-planning workflows: tool integration and controls on provider-call usage.</li><li>Hotel supplier API integrations, and public API documentation.</li></ul>
         </div>
       </section>
-      <section class="row reveal" aria-labelledby="career-h">
-        <h2 class="label" id="career-h">Career</h2>
-        <div class="content">
-          <div class="timeline scene-observe" data-timeline>
-            <div class="timeline__track" role="tablist" aria-label="Career, oldest first">
-              <button class="timeline__stop" type="button" role="tab" id="tl-t0" aria-controls="tl-p0" aria-selected="false"><b>Alter F4</b><span>2020</span></button>
-              <button class="timeline__stop" type="button" role="tab" id="tl-t1" aria-controls="tl-p1" aria-selected="false"><b>Early Advantage</b><span>2020 – 21</span></button>
-              <button class="timeline__stop" type="button" role="tab" id="tl-t2" aria-controls="tl-p2" aria-selected="false"><b>mPower</b><span>2021 – 22</span></button>
-              <button class="timeline__stop is-now" type="button" role="tab" id="tl-t3" aria-controls="tl-p3" aria-selected="true"><b>ShareTrip</b><span>2022 – now</span></button>
-            </div>
-            <div class="timeline__panel entry" role="tabpanel" id="tl-p0" aria-labelledby="tl-t0">
-              <p class="entry__title">Alter F4 <span class="muted">· Software Engineer</span></p>
-              <p class="entry__meta">Jan – Jul 2020</p>
-              <p class="entry__text">A content management backend with authorization and media uploads (Django).</p>
-            </div>
-            <div class="timeline__panel entry" role="tabpanel" id="tl-p1" aria-labelledby="tl-t1">
-              <p class="entry__title">Early Advantage Bangladesh <span class="muted">· Software Engineer</span></p>
-              <p class="entry__meta">Jul 2020 – Apr 2021</p>
-              <p class="entry__text">The backend of an SME management platform: contracts, inventory, e-invoicing, cash planning, analytics, and accounts (Django, PostgreSQL).</p>
-            </div>
-            <div class="timeline__panel entry" role="tabpanel" id="tl-p2" aria-labelledby="tl-t2">
-              <p class="entry__title">mPower Social Enterprise <span class="muted">· Software Engineer</span></p>
-              <p class="entry__meta">May 2021 – Oct 2022</p>
-              <p class="entry__text">Systems across humanitarian, agricultural, and financial work: an agricultural stock and distribution ERP, a relief-tracking platform with QR codes, an emissions-survey dashboard, a nutrition content platform, and a cattle-insurance app with image recognition.</p>
-            </div>
-            <div class="timeline__panel entry" role="tabpanel" id="tl-p3" aria-labelledby="tl-t3">
-              <p class="entry__title">ShareTrip <span class="muted">· Senior Software Engineer · Public API lead</span></p>
-              <p class="entry__meta">Nov 2022 – now</p>
-              <p class="entry__text">Backend for the public gateways and every product above, for consumers, B2B and B2E.</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section class="row reveal" aria-labelledby="edu-h">
         <h2 class="label" id="edu-h" data-work="Education" data-match="Academy">Education</h2>
@@ -112,7 +187,7 @@
       <section class="row reveal" aria-labelledby="more-h">
         <h2 class="label" id="more-h">Elsewhere</h2>
         <div class="content">
-          <p class="more more--pair"><a class="link" href="index.html?mode=work#work">Three cases, on the home page <span class="arrow" aria-hidden="true">→</span></a><a class="link" href="index.html?mode=work#toolkit">Toolkit <span class="arrow" aria-hidden="true">→</span></a></p>
+          <p class="more more--pair"><a class="link" href="index.html?mode=work#work">Selected work, on the home page <span class="arrow" aria-hidden="true">→</span></a><a class="link" href="index.html?mode=work#toolkit">Toolkit <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </section>
       <nav class="next-page" aria-label="Next page">
@@ -126,10 +201,9 @@
       <p class="foot__end"><a class="link" href="index.html?mode=match">The Matchday side <span class="arrow" aria-hidden="true">→</span></a><span class="foot__mark"><img src="img/logo.svg" alt="" width="22" height="22">© 2026 Abdullah Md. Sarwar</span></p>
     </footer>
     <a class="peek" href="blog/index.html" aria-label="Next page: Writing">
-      <span class="peek__hint"><span class="peek__arrow" aria-hidden="true">↓</span><span class="peek__say">Keep scrolling for the next page</span><span class="peek__go">Keep scrolling…</span></span>
+      <span class="peek__hint"><span class="peek__arrow" aria-hidden="true">→</span><span class="peek__say">Next page</span></span>
       <span class="peek__head"><span class="mini-portrait" aria-hidden="true"><img class="portrait__img portrait__img--work" src="img/portrait-work.jpg" alt="" width="480" height="600" loading="lazy"></span><span class="site-id__name">Abdullah Sarwar</span></span>
       <span class="peek__title">Writing</span>
-      <i class="peek__fill" aria-hidden="true"></i>
     </a>
   </div>
 

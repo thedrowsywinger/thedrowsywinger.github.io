@@ -390,7 +390,8 @@
 
       // The team talk card: it shakes during the hair dryer.
       var shake = hair ? ' translate(' + (Math.sin(u * 1300) * hair * 1.3).toFixed(2) + ' ' + (Math.cos(u * 1100) * hair * .8).toFixed(2) + ')' : '';
-      talk.setAttribute('transform', shake);
+      // On a phone the score covers the top left corner, so the card sits below it.
+      talk.setAttribute('transform', (move.clientWidth < 520 ? 'translate(0 15) ' : '') + shake);
       op(talk, talking ? keys(pl, [[.02, 0], [.06, 1], [.93, 1], [.99, 0]]) : 0);
       op(say, 1 - seg(pl, .55, .6));
       op(shout, hair);

@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Writing by Abdullah Md. Sarwar on backend engineering: booking safety, concurrency, authentication, and development setup.">
+  <meta name="description" content="Essays by Abdullah Md. Sarwar on backend engineering, from bookings, search and messaging to logs and authentication, and on development setup.">
   <meta name="author" content="Abdullah Md. Sarwar">
-  <meta property="og:title" content="Writing · Abdullah Sarwar">
-  <meta property="og:description" content="Writing by Abdullah Md. Sarwar on backend engineering: booking safety, concurrency, authentication, and development setup.">
+  <meta property="og:title" content="Essays on backend engineering · Abdullah Sarwar">
+  <meta property="og:description" content="Essays by Abdullah Md. Sarwar on backend engineering, from bookings, search and messaging to logs and authentication, and on development setup.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://thedrowsywinger.github.io/img/og/writing.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://thedrowsywinger.github.io/blog/">
-  <title>Writing · Abdullah Sarwar</title>
+  <title>Essays on backend engineering · Abdullah Sarwar</title>
   <link rel="canonical" href="https://thedrowsywinger.github.io/blog/">
   <link rel="icon" type="image/svg+xml" href="../img/logo.svg">
   <script>
@@ -35,8 +35,8 @@
         <span class="site-id__name">Abdullah Sarwar</span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a class="link" href="../blog/index.html" aria-current="page">Writing</a>
         <a class="link" href="../portfolio.html">Work</a>
+        <a class="link" href="../blog/index.html" aria-current="page">Writing</a>
         <a class="link" href="../publications.html">Research</a>
       </nav>
       <div class="controls">
@@ -51,43 +51,43 @@
       <section class="row reveal row--top" aria-labelledby="writing-h">
         <h1 class="label" id="writing-h" data-work="Writing" data-match="Writing">Writing</h1>
         <div class="content">
-          <p class="lead">Notes on backend engineering: keeping bookings safe under retries, running work concurrently, routing messages between services, authentication, and local development setup.</p>
+          <p class="lead">Essays on backend engineering: bookings, search, messaging, databases, logs and authentication. Some are about setting up a development machine, on Windows or a Mac.</p>
           <div class="essay-cards">
-            <a class="essay-card" href="designing-rabbitmq-routing-for-multiple-markets.html">
-              <div class="card__stage essay-card__cover scene-observe" aria-hidden="true" style="view-transition-name: cover-rabbit"><div class="plugs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-              <span class="essay-card__meta">Essay · No. 006 · 23 Jul 2026</span>
-              <span class="essay-card__title">Designing RabbitMQ Routing for Multiple Markets</span>
-              <span class="essay-card__sub">Routing keys, queues and connections</span>
+            <a class="essay-card" href="fluid-motion-on-my-mac.html">
+              <div class="card__stage essay-card__cover scene-observe" aria-hidden="true"><p class="cover-route"><span><small>From</small>Notch</span><i></i><span><small>To</small>Desktop</span></p></div>
+              <span class="essay-card__meta">Essay · No. 010 · <time datetime="2026-12-06">6 Dec 2026</time></span>
+              <span class="essay-card__title">Making macOS Feel More Fluid</span>
+              <span class="essay-card__sub">Development setup · macOS</span>
             </a>
-            <a class="essay-card" href="making-booking-retries-safe.html">
-              <div class="card__stage essay-card__cover scene-observe" aria-hidden="true" style="view-transition-name: cover-retries"><div class="idem"><span class="idem__dot" style="top:6px;--dy:18px"></span><span class="idem__dot" style="top:25px;--dy:0px;animation-delay:.15s"></span><span class="idem__dot" style="top:44px;--dy:-18px;animation-delay:.3s"></span><span class="idem__lbl">retry ×3</span><span class="idem__card">1 booking ✓</span></div></div>
-              <span class="essay-card__meta">Essay · No. 005 · 9 Jun 2026</span>
-              <span class="essay-card__title">Making Booking Retries Safe</span>
-              <span class="essay-card__sub">Idempotency with MySQL named locks</span>
+            <a class="essay-card" href="building-neighbourhood-search-from-supplier-hotel-data.html">
+              <div class="card__stage essay-card__cover scene-observe" aria-hidden="true"><p class="cover-route"><span><small>From</small>Supplier data</span><i></i><span><small>To</small>Neighbourhood</span></p></div>
+              <span class="essay-card__meta">Essay · No. 009 · <time datetime="2026-11-28">28 Nov 2026</time></span>
+              <span class="essay-card__title">Building Neighbourhood Search from Supplier Hotel Data</span>
+              <span class="essay-card__sub">Backend engineering · Search</span>
             </a>
-            <a class="essay-card" href="optimizing-hotel-search-performance.html">
-              <div class="card__stage essay-card__cover scene-observe" aria-hidden="true" style="view-transition-name: cover-search"><div class="trace"><div>chunk 1<i style="width:18%"></i></div><div>chunk 2<i style="width:28%;margin-left:8%;animation-delay:.15s"></i></div><div>chunk 3<i style="width:44%;margin-left:16%;animation-delay:.3s"></i></div><div>chunk 4<i style="width:62%;margin-left:24%;animation-delay:.45s"></i></div></div></div>
-              <span class="essay-card__meta">Essay · No. 004 · 26 Nov 2025</span>
-              <span class="essay-card__title">Speeding Up Hotel Search with Concurrent Chunks</span>
-              <span class="essay-card__sub">Bounded concurrency</span>
+            <a class="essay-card" href="following-one-request-through-logs-with-grafana-and-loki.html">
+              <div class="card__stage essay-card__cover scene-observe" aria-hidden="true"><p class="cover-route"><span><small>From</small>One ID</span><i></i><span><small>To</small>Timeline</span></p></div>
+              <span class="essay-card__meta">Essay · No. 008 · <time datetime="2026-10-14">14 Oct 2026</time></span>
+              <span class="essay-card__title">Following One Request Through Logs with Grafana and Loki</span>
+              <span class="essay-card__sub">Backend engineering · Observability</span>
             </a>
           </div>
         </div>
       </section>
 
-      <section class="row reveal" aria-labelledby="board-h">
-        <h2 class="label" id="board-h">Published</h2>
+      <section class="row reveal" aria-labelledby="earlier-h">
+        <h2 class="label" id="earlier-h">Earlier essays</h2>
         <div class="content">
-          <div class="board flipboard scene-observe">
-                  <p class="board__head"><span>Published essays</span><span>Status</span></p>
+          <div class="board board--essays flipboard scene-observe">
+                  <p class="board__head" aria-hidden="true"><span>Date</span><span>Essay</span><span>Topic</span></p>
                   <ol class="board__rows">
-                    <li class="board__row is-done"><a class="link" href="fluid-motion-on-my-mac.html">Making macOS Feel More Fluid</a><span class="board__status" data-flip-from="Next">Published</span></li>
-                    <li class="board__row is-done"><a class="link" href="building-neighbourhood-search-from-supplier-hotel-data.html">Building Neighbourhood Search from Supplier Hotel Data</a><span class="board__status">Published</span></li>
-                    <li class="board__row is-done"><a class="link" href="following-one-request-through-logs-with-grafana-and-loki.html">Following One Request Through Logs with Grafana and Loki</a><span class="board__status">Published</span></li>
-                    <li class="board__row is-done"><a class="link" href="query-profiling-found-more-than-slow-queries.html">Query Profiling Found More Than Slow Queries</a><span class="board__status">Published</span></li>
-                    <li class="board__row is-done"><a class="link" href="designing-rabbitmq-routing-for-multiple-markets.html">Designing RabbitMQ Routing for Multiple Markets</a><span class="board__status">Published</span></li>
-                    <li class="board__row is-done"><a class="link" href="making-booking-retries-safe.html">Making Booking Retries Safe</a><span class="board__status">Published</span></li>
-                    <li class="board__row is-done"><a class="link" href="optimizing-hotel-search-performance.html">Speeding Up Hotel Search with Concurrent Chunks</a><span class="board__status">Published</span></li>
+                    <li class="board__row"><time datetime="2026-09-01">1 Sep 2026</time><a class="link" href="query-profiling-found-more-than-slow-queries.html">Query Profiling Found More Than Slow Queries</a><span class="board__status">Profiling</span></li>
+                    <li class="board__row"><time datetime="2026-07-23">23 Jul 2026</time><a class="link" href="designing-rabbitmq-routing-for-multiple-markets.html">Designing RabbitMQ Routing for Multiple Markets</a><span class="board__status">RabbitMQ</span></li>
+                    <li class="board__row"><time datetime="2026-06-09">9 Jun 2026</time><a class="link" href="making-booking-retries-safe.html">Making Booking Retries Safe</a><span class="board__status">MySQL</span></li>
+                    <li class="board__row"><time datetime="2025-11-26">26 Nov 2025</time><a class="link" href="optimizing-hotel-search-performance.html">Speeding Up Hotel Search with Concurrent Chunks</a><span class="board__status">Performance</span></li>
+                    <li class="board__row"><time datetime="2024-07-01">1 Jul 2024</time><a class="link" href="setting-up-postgresql-on-wsl.html">Setting Up PostgreSQL Locally on WSL</a><span class="board__status">PostgreSQL</span></li>
+                    <li class="board__row"><time datetime="2024-06-10">10 Jun 2024</time><a class="link" href="setting-up-wsl-on-windows.html">Setting Up WSL on Windows: A Practical Guide</a><span class="board__status">WSL</span></li>
+                    <li class="board__row"><time datetime="2024-04-10">10 Apr 2024</time><a class="link" href="scoring-goals-securely.html">JWT Authentication for a Football Booking App: Login, Refresh, and Logout</a><span class="board__status">Security</span></li>
                   </ol>
                 </div>
         </div>
@@ -126,27 +126,6 @@
           </ul>
         </div>
       </section>
-
-      <section class="row reveal" aria-labelledby="y2026">
-        <h2 class="label" id="y2026" data-work="2026" data-match="Season 2026">2026</h2>
-        <div class="content">
-          <ol class="list list--first"><li><span class="list__main"><a class="link" href="fluid-motion-on-my-mac.html">Making macOS Feel More Fluid</a><span class="list__sub">Development setup · macOS</span></span><time class="list__meta" datetime="2026-12-06">6 Dec 2026</time></li><li><span class="list__main"><a class="link" href="building-neighbourhood-search-from-supplier-hotel-data.html">Building Neighbourhood Search from Supplier Hotel Data</a><span class="list__sub">Backend engineering · Search</span></span><time class="list__meta" datetime="2026-11-28">28 Nov 2026</time></li><li><span class="list__main"><a class="link" href="following-one-request-through-logs-with-grafana-and-loki.html">Following One Request Through Logs with Grafana and Loki</a><span class="list__sub">Backend engineering · Observability</span></span><time class="list__meta" datetime="2026-10-14">14 Oct 2026</time></li><li><span class="list__main"><a class="link" href="query-profiling-found-more-than-slow-queries.html">Query Profiling Found More Than Slow Queries</a><span class="list__sub">Backend engineering · Databases</span></span><time class="list__meta" datetime="2026-09-01">1 Sep 2026</time></li><li><span class="list__main"><a class="link" href="designing-rabbitmq-routing-for-multiple-markets.html">Designing RabbitMQ Routing for Multiple Markets</a><span class="list__sub">Backend engineering · Messaging</span></span><time class="list__meta" datetime="2026-07-23">23 Jul 2026</time></li><li><span class="list__main"><a class="link" href="making-booking-retries-safe.html">Making Booking Retries Safe</a><span class="list__sub">Backend engineering · Database coordination</span></span><time class="list__meta" datetime="2026-06-09">9 Jun 2026</time></li></ol>
-        </div>
-      </section>
-
-      <section class="row reveal" aria-labelledby="y2025">
-        <h2 class="label" id="y2025" data-work="2025" data-match="Season 2025">2025</h2>
-        <div class="content">
-          <ol class="list list--first"><li><span class="list__main"><a class="link" href="optimizing-hotel-search-performance.html">Speeding Up Hotel Search with Concurrent Chunks</a><span class="list__sub">Backend engineering · A generalized case study</span></span><time class="list__meta" datetime="2025-11-26">26 Nov 2025</time></li></ol>
-        </div>
-      </section>
-
-      <section class="row reveal" aria-labelledby="y2024">
-        <h2 class="label" id="y2024" data-work="2024" data-match="Season 2024">2024</h2>
-        <div class="content">
-          <ol class="list list--first"><li><span class="list__main"><a class="link" href="setting-up-postgresql-on-wsl.html">Setting Up PostgreSQL Locally on WSL</a><span class="list__sub">Development setup</span></span><time class="list__meta" datetime="2024-07-01">1 Jul 2024</time></li><li><span class="list__main"><a class="link" href="setting-up-wsl-on-windows.html">Setting Up WSL on Windows: A Practical Guide</a><span class="list__sub">Development setup</span></span><time class="list__meta" datetime="2024-06-10">10 Jun 2024</time></li><li><span class="list__main"><a class="link" href="scoring-goals-securely.html">JWT Authentication for a Football Booking App: Login, Refresh, and Logout</a><span class="list__sub">Authentication</span></span><time class="list__meta" datetime="2024-04-10">10 Apr 2024</time></li></ol>
-        </div>
-      </section>
       <nav class="next-page" aria-label="Next page">
         <a href="../publications.html"><small>Next</small><span>Research <span class="arrow" aria-hidden="true">→</span></span></a>
       </nav>
@@ -158,10 +137,9 @@
       <p class="foot__end"><a class="link" href="../index.html?mode=match">The Matchday side <span class="arrow" aria-hidden="true">→</span></a><span class="foot__mark"><img src="../img/logo.svg" alt="" width="22" height="22">© 2026 Abdullah Md. Sarwar</span></p>
     </footer>
     <a class="peek" href="../publications.html" aria-label="Next page: Research">
-      <span class="peek__hint"><span class="peek__arrow" aria-hidden="true">↓</span><span class="peek__say">Keep scrolling for the next page</span><span class="peek__go">Keep scrolling…</span></span>
+      <span class="peek__hint"><span class="peek__arrow" aria-hidden="true">→</span><span class="peek__say">Next page</span></span>
       <span class="peek__head"><span class="mini-portrait" aria-hidden="true"><img class="portrait__img portrait__img--work" src="../img/portrait-work.jpg" alt="" width="480" height="600" loading="lazy"></span><span class="site-id__name">Abdullah Sarwar</span></span>
       <span class="peek__title">Research</span>
-      <i class="peek__fill" aria-hidden="true"></i>
     </a>
   </div>
 
