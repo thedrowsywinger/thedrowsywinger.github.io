@@ -58,7 +58,7 @@
       after: 'A failed check blocks promotion. This is “Staging first”.'
     }
   };
-  let active = 'pricing';
+  let active = null;
   let pending = [];
   let generation = 0;
   let ghost = null;
@@ -90,6 +90,7 @@
     $('.lead-demo__options').innerHTML = options;
   }
   function place() {
+    if (!active) return;
     const target = wide.matches ? rail : document.querySelector('[data-stage-slot="' + contexts[active].slot + '"]');
     if (stage.parentElement !== target) target.append(stage);
     choices.forEach(button => {
@@ -402,7 +403,7 @@
     if (match && contexts[match[1]]) open(match[1], true);
   }
   window.addEventListener('hashchange', followHash);
-  wide.addEventListener('change', place);
+  wide.addEventListener('change', () => { if (wide.matches && !active) select('pricing', false); else place(); });
   motion.addEventListener('change', () => select(active, false));
   document.addEventListener('modechange', () => {
     // A hidden Workday demo must not keep doing work in Matchday.
@@ -411,6 +412,7 @@
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) select(active, false); });
   document.querySelector('.calm-btn')?.addEventListener('click', () => select(active, false));
-  select('pricing', false);
+  // On a phone the demo is tall, so it opens when the reader taps an underlined word.
+  if (wide.matches) select('pricing', false);
   followHash();
 })();

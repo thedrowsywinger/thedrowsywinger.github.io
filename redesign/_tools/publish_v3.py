@@ -8,9 +8,7 @@ redesign/v3/ stays the place to edit and build. Run this after the builders:
 
 The script also deletes files at the root that an earlier publish copied but v3 no longer has.
 It deletes only files that git tracks, so ignored and untracked files (such as .redesign/ drafts) are
-never touched. legacy/, redesign/, design/, .github/ and the repo files also stay.
-The previous production site is kept, unpublished, in legacy/ (see _config.yml). No build reads
-from legacy/, so it can be deleted at any time.
+never touched. redesign/, design/, .github/ and the repo files also stay.
 """
 from pathlib import Path
 import shutil
@@ -19,7 +17,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "redesign" / "v3"
 # Root entries that are not part of the published v3 site.
-NOT_SITE = {".git", ".github", ".gitignore", "LICENSE", "_config.yml", "legacy", "redesign", "design", ".DS_Store",
+NOT_SITE = {".git", ".github", ".gitignore", "LICENSE", "_config.yml", "redesign", "design", ".DS_Store",
             "README.md", "CNAME", ".nojekyll", "robots.txt"}
 SKIP = {".DS_Store"}
 

@@ -17,13 +17,13 @@
 .journey-ticket strong { display:block; font:700 clamp(10px,1.8vw,16px) var(--sans); }
 .journey-ticket.is-confirmed strong { color:#1e5b45; }
 .journey-controls { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
-.journey-controls button { padding:6px 12px; border:1px solid var(--line-2); border-radius:99px; background:var(--card); color:var(--ink-2); font:500 11px var(--mono); cursor:pointer; }
+.journey-controls button { padding:6px 12px; border:1px solid var(--line-2); border-radius:99px; background:var(--card); color:var(--ink-2); min-height:32px; font:500 12px var(--mono); cursor:pointer; }
 .journey-controls button[hidden] { display:none; }
 .booking-journey figcaption { margin:12px 0; min-height:80px; }
 .booking-journey figcaption strong { display:block; margin-bottom:5px; font:600 15px var(--sans); color:var(--ink); }
 .booking-journey figcaption span { display:block; font:13px/1.6 var(--sans); color:var(--muted); }
 .journey-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
-.journey-steps button { padding:8px 0; min-width:0; border:0; background:none; color:var(--muted); font:10px var(--mono); text-align:left; cursor:pointer; }
+.journey-steps button { padding:8px 0; min-width:0; border:0; background:none; color:var(--muted); font:12px var(--mono); text-align:left; cursor:pointer; }
 .journey-steps button[aria-current="step"] { color:var(--accent); }
 .journey-track { display:block; height:3px; margin-bottom:8px; overflow:hidden; border-radius:2px; background:var(--line-2); }
 .journey-track i { display:block; height:100%; width:0; background:var(--accent); }
@@ -31,7 +31,7 @@
 @media(max-width:420px) {
  .journey-ticket { padding:5px 20px 5px 6px; border-width:1.5px; }
  .journey-ticket small { margin-bottom:3px; }
- .journey-steps button { font-size:9px; }
+ .journey-steps button { font-size:12px; }
  .booking-journey figcaption { min-height:90px; }
 }
 @media(prefers-reduced-motion:reduce) { .booking-journey * { transition:none !important; } }

@@ -98,12 +98,10 @@
       <nav class="matchnav worknav work-only" aria-label="Sections of this page">
         <ol>
           <li><a href="#about">About</a></li>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#work">Cases</a></li>
+          <li><a href="#experience">Career</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#toolkit">Toolkit</a></li>
-          <li><a href="#writing">Writing</a></li>
-          <li><a href="#research">Research</a></li>
+          <li><a href="#writing">Essays</a></li>
           <li><a href="#contact">Contact</a></li>
         </ol>
         <span class="matchnav__bar" aria-hidden="true"><i></i><b class="worknav__plane"></b></span>
@@ -420,14 +418,14 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
           <div class="intro">
             <div class="intro__text">
               <p class="lead">I live in Dhaka. I lead the Public API team at ShareTrip and work on the backend behind its bookings, payments and pricing.</p>
-              <p>In my work, search must be fast and efficient. Every level of markup and discount must match. Every booking and payment must be traceable.</p>
-              <p>I write about the design choices behind that work, and what each one cost.</p>
-              <ul class="links links--inline">
-                <li><a class="link" href="https://drive.google.com/file/d/1YnQN7jGuS_z25cZA5cOdOv-a0zBbXJ-p/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+              <ul class="links links--inline intro__links">
+                <li><a class="btn" href="https://drive.google.com/file/d/1YnQN7jGuS_z25cZA5cOdOv-a0zBbXJ-p/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
                 <li><a class="link" href="mailto:abdullah.md.sarwar@gmail.com">Email</a></li>
                 <li><a class="link" href="https://github.com/thedrowsywinger" target="_blank" rel="noopener">GitHub</a></li>
                 <li><a class="link" href="https://www.linkedin.com/in/abdullah-md-sarwar/" target="_blank" rel="noopener">LinkedIn</a></li>
               </ul>
+              <p>In my work, search must be fast and efficient. Every level of markup and discount must match. Every booking and payment must be traceable.</p>
+              <p>Recent work: <a class="link" href="#case-profiling">finding the queries that cost the most</a>, across the services my team runs.</p>
             </div>
             <figure class="photo-slot intro__photo cap">
               <img src="img/about-workdesk.jpg" alt="Abdullah at his desk at ShareTrip, turned toward the camera, with three monitors behind him" width="1080" height="720">
@@ -496,8 +494,8 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
                 <h4>How we work</h4>
                 <div class="leadership__rule"><p><button class="leadership__choice" type="button" id="demo-ack" data-lead-demo="ack" aria-controls="leadership-stage" aria-pressed="false">Contract first</button>. Services talk through RabbitMQ. Before either side is written, we agree where each message goes and when it counts as handled.</p><div class="leadership__slot" data-stage-slot="ack"></div></div>
                 <div class="leadership__rule"><p><button class="leadership__choice" type="button" id="demo-profile" data-lead-demo="profile" aria-controls="leadership-stage" aria-pressed="false">Measure first</button>. We profile a query before we change it, and <button class="leadership__choice" type="button" id="demo-trips" data-lead-demo="trips" aria-controls="leadership-stage" aria-pressed="false">count its round trips</button>.</p><div class="leadership__slot" data-stage-slot="measure"></div></div>
-                <div class="leadership__rule"><p><button class="leadership__choice" type="button" id="demo-trace" data-lead-demo="trace" aria-controls="leadership-stage" aria-pressed="false">One request, one trail</button>. One ID follows a request across services, and we read it in Grafana and Loki.</p><div class="leadership__slot" data-stage-slot="trace"></div></div>
-                <div class="leadership__rule"><p><button class="leadership__choice" type="button" id="demo-gate" data-lead-demo="gate" aria-controls="leadership-stage" aria-pressed="false">Staging first</button>. Every change runs in staging before production.</p><div class="leadership__slot" data-stage-slot="gate"></div></div>
+                <div class="leadership__rule"><p><button class="leadership__choice" type="button" id="demo-trace" data-lead-demo="trace" aria-controls="leadership-stage" aria-pressed="false">One request, one trail</button>. We follow a request across services by its ID, in Grafana and Loki. Where the trail breaks, we write the gap down.</p><div class="leadership__slot" data-stage-slot="trace"></div></div>
+                <div class="leadership__rule"><p><button class="leadership__choice" type="button" id="demo-gate" data-lead-demo="gate" aria-controls="leadership-stage" aria-pressed="false">Staging before production</button>. Changes go through staging first.</p><div class="leadership__slot" data-stage-slot="gate"></div></div>
                 <p class="more"><a class="link" href="portfolio.html">More about this work <span class="arrow" aria-hidden="true">→</span></a></p>
               </div>
               <div class="leadership__rail">
@@ -507,47 +505,30 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
             <noscript><p>Enable JavaScript to try the illustrative demos. The team description and proof links remain available.</p></noscript>
           </article>
 
-          <article class="case" id="case-search">
+          <article class="case" id="case-profiling">
             <div class="case__body">
-              <p class="case__kicker">ShareTrip · Hotel search</p>
-              <h3 class="case__title">Speeding up hotel search</h3>
+              <p class="case__kicker">ShareTrip · Databases</p>
+              <h3 class="case__title">Finding the queries that cost the most</h3>
+              <p class="case__result"><b>Result</b> Several lookups on busy paths became much faster in production. We compared the same busy hours before and after. Some queries did not improve, and we recorded that too.</p>
               <dl class="case__facts">
                 <dt>Problem</dt>
-                <dd data-cap="Each chunk waits for the chunk before it.">Search processed hotel IDs in chunks, one after another, so later chunks waited for earlier ones.</dd>
+                <dd>A slow-query list shows what takes time. It does not show which request asked, or how many times.</dd>
                 <dt>The tempting answer</dt>
-                <dd class="tempt" data-state="wrong" data-cap="The calls overlap, but the chunks still run in a line."><s>Run the calls inside each chunk concurrently, and keep the loop.</s> <span class="tempt__why">A loop that awaits each complete chunk still makes the later chunks wait.</span></dd>
+                <dd class="tempt"><s>Add an index to every slow query.</s> <span class="tempt__why">Some costly queries were fast. They ran once for each item in a list, and an index does not fix that.</span></dd>
                 <dt>What we did</dt>
-                <dd data-cap="Chunks overlap, within a bound.">The search returns a session at once and fills it in the background. Chunks run concurrently within a bound, smaller early chunks bring first results sooner, and shared counts update atomically.</dd>
-                <dt>Result</dt>
-                <dd data-cap="First results arrive while later chunks run.">First results appear while the rest of the search continues.</dd>
+                <dd>We logged the shape, duration and request of each query, without its values. We ranked queries by total time and checked their plans. The fixes were indexes, batched reads, caching, and queries we could remove.</dd>
+                <dt>My part</dt>
+                <dd>I ran the first pilot, planned the work for each service and coordinated the fixes with the team.</dd>
               </dl>
-              <p class="more"><a class="link" href="blog/optimizing-hotel-search-performance.html">Read the write-up <span class="arrow" aria-hidden="true">→</span></a></p>
+              <p class="more"><a class="link" href="blog/query-profiling-found-more-than-slow-queries.html">Read the write-up <span class="arrow" aria-hidden="true">→</span></a></p>
             </div>
             <div class="case__side">
-            <div class="card__stage case__stage scene-observe" aria-hidden="true" style="view-transition-name: cover-search">
-              <div class="trace">
-                <div>chunk 1<i style="width:18%"></i></div>
-                <div>chunk 2<i style="width:28%;margin-left:8%;animation-delay:.15s"></i></div>
-                <div>chunk 3<i style="width:44%;margin-left:16%;animation-delay:.3s"></i></div>
-                <div>chunk 4<i style="width:62%;margin-left:24%;animation-delay:.45s"></i></div>
+              <div class="card__stage case__stage batch scene-observe" aria-hidden="true">
+                <p>one request, before</p>
+                <div class="batch__many"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p>after</p>
+                <div class="batch__one"><i></i></div>
               </div>
-            </div>
-            <p class="case__cap" aria-hidden="true"></p>
-            <div class="demo race" data-race hidden>
-              <p class="demo__head"><span class="demo__title">Try it</span><span class="demo__tag">Example values</span></p>
-              <div class="demo__stage">
-                <div class="race__lane" data-first="900" data-done="3600">
-                  <p class="race__name">One chunk after another <b></b></p>
-                  <div class="race__bars" aria-hidden="true"><i style="--s:0s;--d:.9s"></i><i style="--s:.9s;--d:.9s"></i><i style="--s:1.8s;--d:.9s"></i><i style="--s:2.7s;--d:.9s"></i></div>
-                </div>
-                <div class="race__lane" data-first="450" data-done="1800">
-                  <p class="race__name">Two chunks at a time, small chunk first <b></b></p>
-                  <div class="race__bars" aria-hidden="true"><i class="race__small" style="--s:0s;--d:.45s"></i><i style="--s:0s;--d:.9s"></i><i style="--s:.45s;--d:.9s"></i><i style="--s:.9s;--d:.9s"></i></div>
-                </div>
-              </div>
-              <p class="demo__row"><button class="demo__btn" type="button">Run the search</button><button class="demo__reset" type="button">Reset</button></p>
-              <p class="demo__log" aria-live="polite">Each bar is one chunk of hotel IDs. The timings are not measured.</p>
-            </div>
             </div>
           </article>
 
@@ -555,15 +536,14 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
             <div class="case__body">
               <p class="case__kicker">ShareTrip · Bookings</p>
               <h3 class="case__title">Making booking retries safe</h3>
+              <p class="case__result"><b>Result</b> A repeated request returns the existing booking, and inventory changes once.</p>
               <dl class="case__facts">
                 <dt>Problem</dt>
-                <dd data-cap="The same request arrives three times.">A booking request can arrive more than once, after a timeout or a repeated tap. A repeat must not take a second room.</dd>
+                <dd>A booking request can arrive more than once, after a timeout or a repeated tap. A repeat must not take a second room.</dd>
                 <dt>The tempting answer</dt>
-                <dd class="tempt" data-state="wrong" data-cap="Without coordination, each repeat can create a booking."><s>Check whether the booking exists, then create it.</s> <span class="tempt__why">Two requests can both finish the check before either one creates the booking.</span></dd>
+                <dd class="tempt"><s>Check whether the booking exists, then create it.</s> <span class="tempt__why">Two requests can both finish the check before either one creates the booking.</span></dd>
                 <dt>What we did</dt>
-                <dd data-cap="A lock orders the requests for one booking.">We use the booking identifier to recognise repeats. A MySQL named lock orders work on the same booking, and a transaction groups the database changes. Cancellation follows the same rules.</dd>
-                <dt>Result</dt>
-                <dd data-cap="Three requests, one booking.">A repeated request returns the existing booking, and inventory changes once.</dd>
+                <dd>We use the booking identifier to recognise repeats. A MySQL named lock orders work on the same booking, and a transaction groups the database changes. Cancellation follows the same rules.</dd>
               </dl>
               <p class="more"><a class="link" href="blog/making-booking-retries-safe.html">Read the write-up <span class="arrow" aria-hidden="true">→</span></a></p>
             </div>
@@ -577,7 +557,8 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
                 <span class="idem__card">1 booking ✓</span>
               </div>
             </div>
-            <p class="case__cap" aria-hidden="true"></p>
+            </div>
+            <details class="try"><summary>Try it: send one booking request twice</summary>
             <div class="demo" data-retry-demo hidden>
               <p class="demo__head"><span class="demo__title">Try it</span><span class="demo__tag">Example values</span></p>
               <div class="demo__stage">
@@ -592,42 +573,10 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
               <p class="demo__row"><button class="demo__btn" type="button">Send the booking request</button><button class="demo__reset" type="button">Reset</button></p>
               <p class="demo__log" aria-live="polite">Press the button more than once.</p>
             </div>
-            </div>
+            </details>
           </article>
 
-          <article class="case" id="case-limits">
-            <div class="case__body">
-              <p class="case__kicker">ShareTrip · Public gateway</p>
-              <h3 class="case__title">Rate limits that follow the caller</h3>
-              <dl class="case__facts">
-                <dt>Problem</dt>
-                <dd data-cap="One busy caller, three normal callers." data-state="shared">A public gateway must slow down abusive callers without slowing down everyone else. Many normal users can share one address, and a proxy can hide the real one.</dd>
-                <dt>The tempting answer</dt>
-                <dd class="tempt" data-state="shared" data-cap="One shared bucket: every caller bounces."><s>One shared limit for the whole platform.</s> <span class="tempt__why">It is simple, but one busy caller then uses up the allowance of every other caller.</span></dd>
-                <dt>What we did</dt>
-                <dd data-state="own" data-cap="One bucket per caller: only the busy caller bounces.">Each caller gets its own bucket. The caller's address comes only from the forwarded header that the platform's own ingress sets. One wide platform limit stays as a last safety net.</dd>
-                <dt>Result</dt>
-                <dd data-state="own" data-cap="Only the busy caller slows down.">A busy caller now uses up only its own allowance. Every other caller keeps its normal speed.</dd>
-              </dl>
-            </div>
-            <div class="case__side">
-            <p class="case__cap" aria-hidden="true"></p>
-            <div class="demo" data-rate-demo hidden>
-              <p class="demo__head"><span class="demo__title">Try it</span><span class="demo__tag">Example values</span></p>
-              <div class="demo__stage">
-                <label class="rate__slider"><span>Traffic from the busy caller</span><input type="range" min="2" max="30" value="18" step="1"><output>18/s</output></label>
-                <ul class="rate__rows">
-                  <li data-req="busy"><span>Busy caller</span><i><b></b><em></em></i><small></small></li>
-                  <li data-req="3"><span>Caller B</span><i><b></b><em></em></i><small></small></li>
-                  <li data-req="3"><span>Caller C</span><i><b></b><em></em></i><small></small></li>
-                  <li data-req="3"><span>Caller D</span><i><b></b><em></em></i><small></small></li>
-                </ul>
-              </div>
-              <p class="demo__row"><button class="demo__btn" type="button" aria-pressed="false">Give each caller its own bucket</button><button class="demo__reset" type="button">Reset</button></p>
-              <p class="demo__log" aria-live="polite"></p>
-            </div>
-            </div>
-          </article>
+          <p class="more case-more"><a class="link" href="portfolio.html#cases-h">More cases: the shop, top-up and bills rebuild, and hotel search <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
@@ -648,12 +597,14 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
             <span class="tk__stub"><span class="tk__action">Now</span><span class="tk__no">SINCE<br>2022</span></span>
           </a>
 
+          <div class="xp-more">
           <figure class="photo-slot cap xp-photo">
             <img data-zoom src="img/sharetrip-anniversary.jpg" alt="Abdullah, on the right, with ShareTrip's CTO at the company's 4th anniversary event, in front of a large display of the ShareTrip app" width="1080" height="810" loading="lazy">
             <figcaption>ShareTrip's 4th anniversary, with our CTO.</figcaption>
           </figure>
 
           <p class="more"><a class="link" href="portfolio.html#career-h">Full career, from 2020 <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
         </div>
       </section>
 
@@ -667,11 +618,11 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
               <p class="case__intro">A ranking and tournament platform for padel players in Bangladesh. Players submit match results from their phones at the court. An opponent or an admin confirms each result, and confirmed results feed a public ranking. I built it end to end, with Laravel, Filament and MySQL.</p>
               <dl class="case__facts">
                 <dt>Problem</dt>
-                <dd data-cap="A ranking is a record, not a game.">A ranking only works if players trust it. One hidden rule, and they stop submitting results.</dd>
+                <dd>A ranking only works if players trust it. One hidden rule, and they stop submitting results.</dd>
                 <dt>The tempting answer</dt>
-                <dd class="tempt" data-cap="A number that nobody can trace."><s>Keep the formula in code and show only the final number.</s> <span class="tempt__why">Players cannot check a number they cannot trace, and every rule change becomes a deploy.</span></dd>
+                <dd class="tempt"><s>Keep the formula in code and show only the final number.</s> <span class="tempt__why">Players cannot check a number they cannot trace, and every rule change becomes a deploy.</span></dd>
                 <dt>What I did</dt>
-                <dd data-cap="One fixed ladder decides every tie.">The platform has four parts: the ranking engine, the tournament engine, the admin panel and the public site. I put every ranking constant in one config file, and the tests read that same file. Each player has a breakdown page that shows which results produced the points. The public table is served from precomputed snapshots. Tie-breaks follow one fixed ladder.</dd>
+                <dd>The platform has four parts: the ranking engine, the tournament engine, the admin panel and the public site. I put every ranking constant in one config file, and the tests read that same file. Each player has a breakdown page that shows which results produced the points. The public table is served from precomputed snapshots. Tie-breaks follow one fixed ladder.</dd>
               </dl>
               <p class="more"><a class="link" href="https://padelhubbd.com" target="_blank" rel="noopener">padelhubbd.com <span class="arrow" aria-hidden="true">→</span></a></p>
             </div>
@@ -683,8 +634,8 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
                 <li>Games won</li>
                 <li>Wins</li>
               </ol>
-              <p class="case__cap" aria-hidden="true"></p>
             </div>
+            <details class="try"><summary>Try it: change a match result</summary>
             <div class="case__demos case__demos--one">
               <div class="demo" data-ladder-demo hidden>
                 <p class="demo__head"><span class="demo__title">Try it · Change a result</span><span class="demo__tag">Example values</span></p>
@@ -694,6 +645,30 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
                 </div>
                 <p class="demo__row"><button class="demo__btn" type="button">Shuffle the results</button><button class="demo__reset" type="button">Reset</button></p>
                 <p class="demo__log" aria-live="polite">Press a match to change its score.</p>
+              </div>
+            </div>
+            </details>
+          </article>
+
+          <article class="case" id="case-band">
+            <div class="case__body">
+              <p class="case__kicker">Band Ring · Personal Android app</p>
+              <h3 class="case__title">A fitness app that says when it does not know</h3>
+              <p class="case__intro">An Android app for my own fitness band, written in Kotlin with Jetpack Compose. It taps my wrist when someone calls, guides a walk by heart rate, and shows sleep and football in one place.</p>
+              <dl class="case__facts">
+                <dt>Problem</dt>
+                <dd>The band sends its records over Bluetooth in small pieces, and a piece can get lost. A wrong number looks as real as a right one.</dd>
+                <dt>The tempting answer</dt>
+                <dd class="tempt"><s>Show whatever arrives.</s> <span class="tempt__why">Then a damaged message becomes a bad night of sleep on the screen.</span></dd>
+                <dt>What I did</dt>
+                <dd>The app joins the pieces and checks each message before it reads it. A damaged message is dropped, not guessed. A daily report says how far each number can be trusted. The app has no internet permission, so it cannot send my data anywhere itself.</dd>
+              </dl>
+              <p class="caption">It runs on my own phone. The code is private.</p>
+            </div>
+            <div class="case__side">
+              <div class="card__stage case__stage pieces scene-observe" aria-hidden="true">
+                <div><i></i><i></i><i></i><b>read ✓</b></div>
+                <div><i></i><i class="gone"></i><i></i><b>dropped</b></div>
               </div>
             </div>
           </article>
@@ -707,7 +682,7 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
             <div><h3>Languages and services</h3><p>TypeScript on Node.js, with NestJS and Express. PHP with Laravel for PadelHub BD. Python when the task needs it.</p><a class="link" href="#case-padel">PadelHub BD <span aria-hidden="true">→</span></a></div>
             <div><h3>Data</h3><p>PostgreSQL, MySQL, MongoDB, Redis and Typesense. Raw SQL first, TypeORM where it helps.</p><a class="link" href="#demo-trips">Count the round trips <span aria-hidden="true">→</span></a></div>
             <div><h3>Messaging</h3><p>RabbitMQ between services, cron for scheduled jobs. The routing is agreed before the code is written.</p><a class="link" href="blog/designing-rabbitmq-routing-for-multiple-markets.html">Designing RabbitMQ Routing for Multiple Markets <span aria-hidden="true">→</span></a></div>
-            <div><h3>Observability</h3><p>Grafana and Loki. One ID follows each request.</p><a class="link" href="#demo-trace">One ID through four services <span aria-hidden="true">→</span></a></div>
+            <div><h3>Observability</h3><p>Grafana and Loki. We follow a request by its ID.</p><a class="link" href="#demo-trace">One ID through four services <span aria-hidden="true">→</span></a></div>
             <div><h3>AI tools</h3><p>Claude Code, Codex and T3 Code. A person reviews every change.</p></div>
           </div>
         </div>
@@ -798,10 +773,9 @@ GROUP BY status;</code><span class="sqlbox__out">→ one query, not one per book
       <p class="foot__end"><a class="link" href="index.html?mode=match">The Matchday side <span class="arrow" aria-hidden="true">→</span></a><span class="foot__mark"><img src="img/logo.svg" alt="" width="22" height="22">© 2026 Abdullah Md. Sarwar</span></p>
     </footer>
     <a class="peek work-only" href="portfolio.html" aria-label="Next page: Work">
-      <span class="peek__hint"><span class="peek__arrow" aria-hidden="true">↓</span><span class="peek__say">Keep scrolling for the next page</span><span class="peek__go">Keep scrolling…</span></span>
+      <span class="peek__hint"><span class="peek__arrow" aria-hidden="true">→</span><span class="peek__say">Next page</span></span>
       <span class="peek__head"><span class="mini-portrait" aria-hidden="true"><img class="portrait__img portrait__img--work" src="img/portrait-work.jpg" alt="" width="480" height="600" loading="lazy"></span><span class="site-id__name">Abdullah Sarwar</span></span>
       <span class="peek__title">Work</span>
-      <i class="peek__fill" aria-hidden="true"></i>
     </a>
   </div>
 

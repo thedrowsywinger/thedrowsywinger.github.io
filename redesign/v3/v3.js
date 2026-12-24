@@ -403,8 +403,8 @@ var siteBase = new URL('.', document.currentScript.src).href;
     ['Home', 'index.html', 'Page'], ['Work', 'portfolio.html', 'Page'], ['Writing', 'blog/index.html', 'Page'],
     ['Research', 'publications.html', 'Page'],
     ['Workday', 'index.html?mode=work', 'Mode'], ['Matchday', 'index.html?mode=match', 'Mode'],
-    ['Selected work', 'index.html?mode=work#work', 'Section'], ['Experience', 'index.html?mode=work#experience', 'Section'],
-    ['Projects', 'index.html?mode=work#projects', 'Section'], ['Toolkit', 'index.html?mode=work#toolkit', 'Section'], ['Contact', 'index.html?mode=work#contact', 'Section'],
+    ['Cases', 'index.html?mode=work#work', 'Section'], ['More cases', 'portfolio.html#cases-h', 'Section'], ['Career', 'index.html?mode=work#experience', 'Section'],
+    ['Projects', 'index.html?mode=work#projects', 'Section'], ['Band Ring', 'index.html?mode=work#case-band', 'Project'], ['PadelHub BD', 'index.html?mode=work#case-padel', 'Project'], ['Toolkit', 'index.html?mode=work#toolkit', 'Section'], ['Contact', 'index.html?mode=work#contact', 'Section'],
     ['Team sheet', 'index.html?mode=match#half-time', 'Section'],
     ['Making Booking Retries Safe', 'blog/making-booking-retries-safe.html', 'Essay'],
     ['Speeding Up Hotel Search with Concurrent Chunks', 'blog/optimizing-hotel-search-performance.html', 'Essay']
@@ -489,11 +489,12 @@ var siteBase = new URL('.', document.currentScript.src).href;
   });
   var controls = document.querySelector('.controls');
   if (controls && jump.showModal) {
+    var jumpKey = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
     var jumpBtn = document.createElement('button');
     jumpBtn.type = 'button';
     jumpBtn.className = 'jump-btn';
-    jumpBtn.setAttribute('aria-label', 'Jump to a page or section (Ctrl K)');
-    jumpBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Ctrl K</span>';
+    jumpBtn.setAttribute('aria-label', 'Search or jump to a page (' + jumpKey + ')');
+    jumpBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>' + jumpKey + '</span>';
     jumpBtn.addEventListener('click', openJump);
     var themeBtn = controls.querySelector('.theme-btn');
     controls.insertBefore(jumpBtn, themeBtn || null);
@@ -607,7 +608,7 @@ var siteBase = new URL('.', document.currentScript.src).href;
   var usedIn = {
     'MySQL': [['Case: booking retries', 'index.html?mode=work#case-retries'], ['Essay: Making Booking Retries Safe', 'blog/making-booking-retries-safe.html']],
     'PostgreSQL': [['Guide: PostgreSQL on WSL', 'blog/setting-up-postgresql-on-wsl.html']],
-    'MongoDB': [['Case: hotel search', 'index.html?mode=work#case-search'], ['Essay: Speeding Up Hotel Search', 'blog/optimizing-hotel-search-performance.html#count-race']],
+    'MongoDB': [['Case: hotel search', 'portfolio.html#case-search'], ['Essay: Speeding Up Hotel Search', 'blog/optimizing-hotel-search-performance.html#count-race']],
     'Node.js': [['Essay: Speeding Up Hotel Search', 'blog/optimizing-hotel-search-performance.html']],
     'RabbitMQ': [['Case: the Public API team', 'index.html?mode=work#case-team']],
     'Grafana': [['Case: the Public API team', 'index.html?mode=work#case-team']],
@@ -980,55 +981,6 @@ var siteBase = new URL('.', document.currentScript.src).href;
     draw(false);
   });
 
-  // ---------- Cases as steps: the current step is marked, and the diagram follows it ----------
-  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
-  var stepCases = cases.map(function (el) {
-    var steps = Array.prototype.slice.call(el.querySelectorAll('.case__facts dd'));
-    steps.forEach(function (dd) { if (dd.previousElementSibling) dd.previousElementSibling.classList.add('step-label'); });
-    return { el: el, steps: steps, cap: el.querySelector('.case__cap'), stage: el.querySelector('.case__stage'), rate: el.querySelector('[data-rate-demo]'), at: -1 };
-  }).filter(function (c) { return c.steps.length; });
-  var wideCases = window.matchMedia('(min-width: 1000px)');
-  function setStep(c, index) {
-    if (c.at === index) return;
-    c.at = index;
-    var dd = c.steps[index];
-    c.steps.forEach(function (step, i) {
-      step.classList.toggle('is-step', i === index);
-      if (step.previousElementSibling) step.previousElementSibling.classList.toggle('is-step', i === index);
-    });
-    if (c.cap) c.cap.textContent = dd.dataset.cap || '';
-    var state = dd.dataset.state || '';
-    c.el.dataset.state = state;
-    if (c.rate && c.rate.setRateMode && state) c.rate.setRateMode(state);
-    if (c.stage && c.stage.classList.contains('play') && !reduce) {   // the diagram plays again in its new state
-      c.stage.classList.remove('play');
-      void c.stage.offsetWidth;
-      c.stage.classList.add('play');
-    }
-  }
-  var stepQueued = false;
-  function updateSteps() {
-    stepQueued = false;
-    var on = wideCases.matches;
-    root.classList.toggle('steps-on', on);
-    if (!on) return;
-    var line = window.innerHeight * 0.42;
-    stepCases.forEach(function (c) {
-      if (!c.el.offsetParent) return;
-      var index = 0;
-      c.steps.forEach(function (dd, i) { if (dd.getBoundingClientRect().top <= line) index = i; });
-      setStep(c, index);
-    });
-  }
-  if (stepCases.length) {
-    var queueSteps = function () { if (!stepQueued) { stepQueued = true; requestAnimationFrame(updateSteps); } };
-    window.addEventListener('scroll', queueSteps, { passive: true });
-    window.addEventListener('resize', queueSteps);
-    document.addEventListener('modechange', queueSteps);
-    stepCases.forEach(function (c) { if (c.cap) c.cap.textContent = c.steps[c.steps.length - 1].dataset.cap || ''; });
-    updateSteps();
-  }
-
   // The tempting answer: the strike line draws when the line is reached.
   document.querySelectorAll('.tempt').forEach(function (el) { onSeen(el, function () { el.classList.add('struck'); }, 0.9); });
 
@@ -1204,36 +1156,6 @@ var siteBase = new URL('.', document.currentScript.src).href;
   document.addEventListener('click', function (e) { if (pressed && previewable(e.target)) { e.preventDefault(); pressed = false; } }, true);
   document.addEventListener('contextmenu', function (e) { if (pressed) e.preventDefault(); });
   window.addEventListener('scroll', hideCard, { passive: true });
-
-  // ---------- The next page peeks under the footer: scroll on, or tap, to open it ----------
-  var peek = document.querySelector('.peek');
-  if (peek) {
-    var pull = 0, pullTimer = null, leaving = false, touchY = null;
-    var fill = peek.querySelector('.peek__fill');
-    function atBottom() { return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2; }
-    function reset() { pull = 0; fill.style.transform = 'scaleX(0)'; peek.classList.remove('is-pulling'); }
-    // Each push past the bottom fills the bar. A full bar opens the next page; a pause empties it.
-    function push(dy) {
-      if (leaving || !peek.offsetParent || !dy) return;
-      if (!atBottom() || dy < 0) { reset(); return; }
-      pull += dy;
-      peek.classList.add('is-pulling');
-      fill.style.transform = 'scaleX(' + Math.min(1, pull / 900) + ')';
-      clearTimeout(pullTimer);
-      pullTimer = setTimeout(reset, 700);
-      if (pull >= 900) { leaving = true; location.href = peek.href; }
-    }
-    window.addEventListener('wheel', function (e) { push(e.deltaY); }, { passive: true });
-    // On touch screens, a swipe up at the bottom of the page counts as scrolling on.
-    window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
-    window.addEventListener('touchmove', function (e) {
-      if (touchY === null) return;
-      var y = e.touches[0].clientY;
-      push((touchY - y) * 3);
-      touchY = y;
-    }, { passive: true });
-    window.addEventListener('touchend', function () { touchY = null; }, { passive: true });
-  }
 
   // ---------- The section bar shrinks to a pill on the way down and opens on the way up ----------
   var bars = document.querySelectorAll('.matchnav');
